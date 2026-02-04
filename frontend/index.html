@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心血管健康風險評估</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左側邊欄 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="progress-ring">
+                    <svg viewBox="0 0 120 120">
+                        <circle class="progress-bg" cx="60" cy="60" r="50"></circle>
+                        <circle class="progress-fill" cx="60" cy="60" r="50" id="progressCircle"></circle>
+                    </svg>
+                    <div class="progress-text">
+                        <span class="progress-value" id="progressValue">0</span>
+                        <span class="progress-percent">%</span>
+                        <span class="progress-label">填答進度</span>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <div class="user-name">訪客</div>
+                    <div class="user-date">填寫日: <span id="currentDate"></span></div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="step-list">
+                    <li class="step-item active" data-step="1">
+                        <span class="step-icon"></span>
+                        <span class="step-text">一、基本資料與生活習慣</span>
+                    </li>
+                    <li class="step-item" data-step="2">
+                        <span class="step-icon"></span>
+                        <span class="step-text">二、血壓與血脂</span>
+                    </li>
+                    <li class="step-item" data-step="3">
+                        <span class="step-icon"></span>
+                        <span class="step-text">三、糖尿病</span>
+                    </li>
+                    <li class="step-item" data-step="4">
+                        <span class="step-icon"></span>
+                        <span class="step-text">四、腎臟功能</span>
+                    </li>
+                    <li class="step-item" data-step="5">
+                        <span class="step-icon"></span>
+                        <span class="step-text">五、醫療病史</span>
+                    </li>
+                    <li class="step-item" data-step="6">
+                        <span class="step-icon"></span>
+                        <span class="step-text">六、風險報告</span>
+                    </li>
+                    <li class="step-item" data-step="7">
+                        <span class="step-icon"></span>
+                        <span class="step-text">七、判斷邏輯說明</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- 主內容區 -->
+        <main class="main-content">
+            <!-- Step 1: 基本資料與生活習慣 -->
+            <section class="step-section active" id="step1">
+                <div class="section-header">
+                    <h2>一、基本資料與生活習慣</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="question-group">
+                    <h3 class="group-title">個人資料</h3>
+
+                    <div class="question-item" data-question="Q1">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q1. 生理性別
+                        </label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="男">
+                                <span class="radio-box">男</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="女">
+                                <span class="radio-box">女</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-item" data-question="Q2">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q2. 出生年月日
+                        </label>
+                        <input type="date" class="input-field" name="q2" id="q2">
+                        <div class="calculated-value" id="ageDisplay"></div>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <h3 class="group-title">身體測量</h3>
+
+                    <div class="question-item" data-question="Q3">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q3. 身高 (cm)
+                        </label>
+                        <input type="number" class="input-field" name="q3" placeholder="請輸入身高">
+                    </div>
+
+                    <div class="question-item" data-question="Q4">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q4. 體重 (kg)
+                        </label>
+                        <input type="number" class="input-field" name="q4" placeholder="請輸入體重">
+                        <div class="calculated-value" id="bmiDisplay"></div>
+                    </div>
+
+                    <div class="question-item" data-question="Q5">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q5. 腰圍 (cm)
+                        </label>
+                        <input type="number" class="input-field" name="q5" placeholder="請輸入腰圍">
+                        <div class="calculated-value" id="waistDisplay"></div>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <h3 class="group-title">生活習慣與家族史</h3>
+
+                    <div class="question-item" data-question="Q6">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q6. 目前是否抽菸
+                        </label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q6" value="是">
+                                <span class="radio-box">是</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q6" value="否">
+                                <span class="radio-box">否</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-item" data-question="Q7">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q7. 早發性冠心病家族史
+                        </label>
+                        <p class="question-hint">父親/兄弟 55 歲前或母親/姊妹 65 歲前確診冠心病</p>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q7" value="有">
+                                <span class="radio-box">有</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q7" value="無">
+                                <span class="radio-box">無</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 2: 血壓與血脂 -->
+            <section class="step-section" id="step2">
+                <div class="section-header">
+                    <h2>二、血壓與血脂</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="question-group">
+                    <h3 class="group-title">血壓與降壓藥物</h3>
+                    <p class="group-hint">請拿出您最近的健檢報告。</p>
+
+                    <div class="question-item" data-question="Q8">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q8. 目前是否使用降血壓藥物？
+                        </label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q8" value="有">
+                                <span class="radio-box">有</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q8" value="無">
+                                <span class="radio-box">無</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-item" data-question="Q9-10">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            請輸入您最近的血壓值
+                        </label>
+                        <div class="blood-pressure-group">
+                            <input type="number" class="input-field bp-input" name="q9" placeholder="收縮壓">
+                            <span class="bp-divider">/</span>
+                            <input type="number" class="input-field bp-input" name="q10" placeholder="舒張壓">
+                            <span class="bp-unit">mmHg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <h3 class="group-title">血脂檢驗與治療</h3>
+                    <p class="group-hint">請輸入您最近的空腹血脂數據。</p>
+
+                    <div class="question-item" data-question="Q11">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q11. 最近一次 低密度脂蛋白膽固醇 (LDL-C)
+                        </label>
+                        <div class="input-with-unit">
+                            <input type="number" class="input-field" name="q11" placeholder="請輸入數值">
+                            <span class="unit">mg/dL</span>
+                        </div>
+                    </div>
+
+                    <div class="question-item" data-question="Q12">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q12. 最近一次 高密度脂蛋白膽固醇 (HDL-C)
+                        </label>
+                        <div class="input-with-unit">
+                            <input type="number" class="input-field" name="q12" placeholder="請輸入數值">
+                            <span class="unit">mg/dL</span>
+                        </div>
+                    </div>
+
+                    <div class="question-item" data-question="Q13">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q13. 最近一次三酸甘油酯 (TG)
+                        </label>
+                        <div class="input-with-unit">
+                            <input type="number" class="input-field" name="q13" placeholder="請輸入數值">
+                            <span class="unit">mg/dL</span>
+                        </div>
+                    </div>
+
+                    <div class="question-item" data-question="Q14">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q14. 您是否正在使用治療高三酸甘油酯 (TG) 的藥物？
+                        </label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q14" value="有">
+                                <span class="radio-box">有</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q14" value="無">
+                                <span class="radio-box">無</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: 糖尿病 -->
+            <section class="step-section" id="step3">
+                <div class="section-header">
+                    <h2>三、糖尿病</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="question-group">
+                    <h3 class="group-title">糖尿病診斷</h3>
+                    <p class="group-hint">選擇「是」後會請您補充用藥與最近的空腹血糖；若選擇「否」，即可直接前往下一步。</p>
+
+                    <div class="question-item" data-question="Q15">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q15. 您是否曾被醫師診斷患有「糖尿病」？
+                        </label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q15" value="是" onchange="toggleDiabetesQuestions()">
+                                <span class="radio-box">是</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q15" value="否" onchange="toggleDiabetesQuestions()">
+                                <span class="radio-box">否</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="diabetesQuestions" class="conditional-questions" style="display: none;">
+                        <div class="question-item" data-question="Q16">
+                            <label class="question-label">
+                                <span class="required">*</span>
+                                Q16. 您是否正在使用糖尿病藥物？
+                            </label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="q16" value="是">
+                                    <span class="radio-box">是</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="q16" value="否">
+                                    <span class="radio-box">否</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="question-item" data-question="Q17">
+                            <label class="question-label">
+                                Q17. 請輸入您最近的空腹血糖值
+                            </label>
+                            <p class="question-hint">若不清楚可留空</p>
+                            <div class="input-with-unit">
+                                <input type="number" class="input-field" name="q17" placeholder="請輸入數值">
+                                <span class="unit">mg/dL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 4: 腎臟功能 -->
+            <section class="step-section" id="step4">
+                <div class="section-header">
+                    <h2>四、腎臟功能</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="question-group">
+                    <h3 class="group-title">腎臟病診斷</h3>
+                    <p class="group-hint">請確認是否曾被醫師診斷為慢性腎臟病 (CKD)。</p>
+
+                    <div class="question-item" data-question="Q18">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q18. 您是否曾被醫師診斷為慢性腎臟病 (CKD)？
+                        </label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q18" value="是">
+                                <span class="radio-box">是</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q18" value="否">
+                                <span class="radio-box">否</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q18" value="不知道">
+                                <span class="radio-box">不知道</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <h3 class="group-title">腎功能檢驗 (選填)</h3>
+                    <p class="group-hint">若手邊有 eGFR 或 UACR 數值，可填寫以協助精準評估。</p>
+
+                    <div class="question-item" data-question="Q19">
+                        <label class="question-label">
+                            Q19. 估計腎絲球過濾率 (eGFR)
+                        </label>
+                        <div class="input-with-unit">
+                            <input type="number" class="input-field" name="q19" placeholder="請輸入數值">
+                            <span class="unit">mL/min/1.73m²</span>
+                        </div>
+                    </div>
+
+                    <div class="question-item" data-question="Q20">
+                        <label class="question-label">
+                            Q20. 尿白蛋白/肌酸酐比值 (UACR)
+                        </label>
+                        <div class="input-with-unit">
+                            <input type="number" class="input-field" name="q20" placeholder="請輸入數值">
+                            <span class="unit">mg/g</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 5: 醫療病史 -->
+            <section class="step-section" id="step5">
+                <div class="section-header">
+                    <h2>五、醫療病史</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question-item" data-question="Q21">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q21. 請問你是否經臨床檢查確診為動脈硬化心血管疾病，包含（請勾選，可多選）：
+                        </label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q21" value="1">
+                                <span class="checkbox-box">1) 急性冠心症病史</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q21" value="2">
+                                <span class="checkbox-box">2) 接受冠狀動脈血管再通術(心導管介入治療或外科冠狀動脈繞道手術)</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q21" value="3">
+                                <span class="checkbox-box">3) 缺血性中風/短暫性腦缺血發作合併動脈硬化相關疾病或病史</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q21" value="4">
+                                <span class="checkbox-box">4) 周邊動脈疾病 (曾接受血管再通術、有間歇性跛行相關症狀或截肢)</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q21" value="5" class="exclusive-option" data-group="q21">
+                                <span class="checkbox-box">5) 以上皆無</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-item" data-question="Q22">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q22. 請問你是否經影像檢查確認有顯著斑塊負擔，定義為≥50%直徑狹窄，包含（請勾選，可多選）：
+                        </label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q22" value="1">
+                                <span class="checkbox-box">1) 冠狀動脈血管攝影</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q22" value="2">
+                                <span class="checkbox-box">2) 冠狀動脈或周邊動脈電腦斷層掃描</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q22" value="3">
+                                <span class="checkbox-box">3) 頸動脈或周邊動脈血管超音波</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q22" value="4" class="exclusive-option" data-group="q22">
+                                <span class="checkbox-box">4) 以上皆無</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-item" data-question="Q23">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q23. 請問你是否被診斷有冠狀動脈疾病合併下列任一臨床狀況（請勾選，可多選）：
+                        </label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q23" value="1">
+                                <span class="checkbox-box">1) 一年內曾歷經心肌梗塞</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q23" value="2">
+                                <span class="checkbox-box">2) ≥兩次心肌梗塞病史</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q23" value="3">
+                                <span class="checkbox-box">3) 多支冠狀動脈阻塞</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q23" value="4">
+                                <span class="checkbox-box">4) 急性冠心症合併糖尿病</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q23" value="5">
+                                <span class="checkbox-box">5) 周邊動脈疾病或頸動脈狹窄</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q23" value="6" class="exclusive-option" data-group="q23">
+                                <span class="checkbox-box">6) 以上皆無</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-item" data-question="Q24">
+                        <label class="question-label">
+                            <span class="required">*</span>
+                            Q24. 請問你是否被診斷有周邊動脈疾病合併有以下任一臨床狀況（請勾選，可多選）：
+                        </label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q24" value="1">
+                                <span class="checkbox-box">1) 冠狀動脈疾病</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q24" value="2">
+                                <span class="checkbox-box">2) 頸動脈狹窄</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="q24" value="3" class="exclusive-option" data-group="q24">
+                                <span class="checkbox-box">3) 以上皆無</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 6: 風險報告 -->
+            <section class="step-section" id="step6">
+                <div class="section-header">
+                    <h2>六、風險報告</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <!-- 主要結果 -->
+                <div class="report-card main-result" id="mainResult">
+                    <div class="result-header">
+                        <span class="result-label">主要結果</span>
+                        <h3 class="result-title">您的心血管風險等級為：<span id="riskLevelText">—</span></h3>
+                    </div>
+                    <div class="risk-badge" id="riskBadge">—</div>
+                    <p class="result-desc" id="riskDesc"></p>
+
+                    <div class="ldl-target">
+                        <h4>診斷建議</h4>
+                        <p>根據指引，您的 LDL-C 建議目標為：<strong id="ldlTarget">—</strong></p>
+                        <div class="ldl-comparison" id="ldlComparison"></div>
+                    </div>
+                </div>
+
+                <!-- 判定路徑 -->
+                <div class="report-card" id="judgmentPath">
+                    <h3 class="card-title">判斷依據</h3>
+                    <div class="judgment-content" id="judgmentContent"></div>
+                    <div class="judgment-time" id="judgmentTime"></div>
+                </div>
+
+                <!-- 心血管危險因子 & 代謝症候群 -->
+                <div class="report-row">
+                    <div class="report-card half">
+                        <div class="card-header">
+                            <h3 class="card-title">心血管危險因子</h3>
+                            <span class="card-count" id="cvFactorCount">0 項</span>
+                        </div>
+                        <ul class="factor-list" id="cvFactorList"></ul>
+                    </div>
+
+                    <div class="report-card half">
+                        <div class="card-header">
+                            <h3 class="card-title">代謝症候群構成</h3>
+                            <span class="card-count" id="metaCount">0 / 5 項</span>
+                        </div>
+                        <ul class="factor-list" id="metaList"></ul>
+                        <p class="meta-note" id="metaNote"></p>
+                    </div>
+                </div>
+
+                <!-- 數據總覽（可摺疊） -->
+                <div class="report-card collapsible">
+                    <div class="card-header clickable" onclick="toggleDataOverview()">
+                        <h3 class="card-title">數據總覽</h3>
+                        <span class="collapse-icon" id="collapseIcon">▼</span>
+                    </div>
+                    <div class="data-overview" id="dataOverview">
+                        <div class="data-section" id="dataBasic"></div>
+                        <div class="data-section" id="dataBlood"></div>
+                        <div class="data-section" id="dataDiabetes"></div>
+                        <div class="data-section" id="dataKidney"></div>
+                        <div class="data-section" id="dataMedical"></div>
+                    </div>
+                </div>
+
+                <!-- 後續建議 -->
+                <div class="report-card">
+                    <h3 class="card-title">後續建議</h3>
+                    <ul class="suggestion-list" id="suggestionList"></ul>
+                </div>
+
+                <!-- 免責聲明 -->
+                <div class="report-card disclaimer">
+                    <h3 class="card-title">免責聲明</h3>
+                    <p>本工具僅提供健康資訊參考，無法取代專業醫療建議。若您對自身狀況或治療方案有任何疑慮，請儘速諮詢醫師或專業醫護人員。</p>
+                </div>
+
+            </section>
+
+            <!-- Step 7: 判斷邏輯說明 -->
+            <section class="step-section" id="step7">
+                <div class="section-header">
+                    <h2>七、判斷邏輯說明</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <!-- 判定優先順序流程圖 -->
+                <div class="flow-card">
+                    <h3 class="flow-title">風險等級判定順序</h3>
+                    <p class="flow-desc">依優先順序判定，符合最高等級條件者直接判定為該等級</p>
+                    <div class="flow-diagram">
+                        <div class="flow-step extreme-high">
+                            <div class="flow-badge">極高風險</div>
+                            <div class="flow-target">LDL-C &lt; 55</div>
+                            <div class="flow-questions">Q23、Q24 任一選項命中</div>
+                        </div>
+                        <div class="flow-arrow">↓ 不符合</div>
+                        <div class="flow-step very-high">
+                            <div class="flow-badge">非常高風險</div>
+                            <div class="flow-target">LDL-C &lt; 70</div>
+                            <div class="flow-questions">Q21、Q22 任一選項命中</div>
+                        </div>
+                        <div class="flow-arrow">↓ 不符合</div>
+                        <div class="flow-step high">
+                            <div class="flow-badge">高風險</div>
+                            <div class="flow-target">LDL-C &lt; 100</div>
+                            <div class="flow-questions">糖尿病 / CKD / LDL≥190 / CV因子≥3</div>
+                        </div>
+                        <div class="flow-arrow">↓ 不符合</div>
+                        <div class="flow-split">
+                            <div class="flow-step medium">
+                                <div class="flow-badge">中風險</div>
+                                <div class="flow-target">LDL-C &lt; 130</div>
+                                <div class="flow-questions">CV因子 ≥ 2 項</div>
+                            </div>
+                            <div class="flow-step low">
+                                <div class="flow-badge">低風險</div>
+                                <div class="flow-target">LDL-C &lt; 160</div>
+                                <div class="flow-questions">CV因子 0-1 項</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 極高風險詳細 -->
+                <div class="flow-card">
+                    <h3 class="flow-title"><span class="level-badge extreme-high">極高風險</span> 判定條件</h3>
+                    <div class="flow-premise">符合 Q23 或 Q24 任一選項（排除「以上皆無」）即判定</div>
+
+                    <div class="question-cards">
+                        <div class="q-card">
+                            <div class="q-card-header">
+                                <span class="q-num">Q23</span>
+                                <span class="q-name">冠狀動脈疾病合併臨床狀況</span>
+                            </div>
+                            <ul class="q-options">
+                                <li class="trigger">1) 一年內曾歷經心肌梗塞</li>
+                                <li class="trigger">2) ≥兩次心肌梗塞病史</li>
+                                <li class="trigger">3) 多支冠狀動脈阻塞</li>
+                                <li class="trigger">4) 急性冠心症合併糖尿病</li>
+                                <li class="trigger">5) 周邊動脈疾病或頸動脈狹窄</li>
+                                <li class="no-trigger">6) 以上皆無 ✗</li>
+                            </ul>
+                        </div>
+                        <div class="q-card">
+                            <div class="q-card-header">
+                                <span class="q-num">Q24</span>
+                                <span class="q-name">周邊動脈疾病合併臨床狀況</span>
+                            </div>
+                            <ul class="q-options">
+                                <li class="trigger">1) 冠狀動脈疾病</li>
+                                <li class="trigger">2) 頸動脈狹窄</li>
+                                <li class="no-trigger">3) 以上皆無 ✗</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 非常高風險詳細 -->
+                <div class="flow-card">
+                    <h3 class="flow-title"><span class="level-badge very-high">非常高風險</span> 判定條件</h3>
+                    <div class="flow-premise">前提：不符合【極高風險】。符合 Q21 或 Q22 任一選項即判定</div>
+
+                    <div class="question-cards">
+                        <div class="q-card">
+                            <div class="q-card-header">
+                                <span class="q-num">Q21</span>
+                                <span class="q-name">動脈硬化心血管疾病（ASCVD）</span>
+                            </div>
+                            <ul class="q-options">
+                                <li class="trigger">1) 急性冠心症病史</li>
+                                <li class="trigger">2) 接受冠狀動脈血管再通術</li>
+                                <li class="trigger">3) 缺血性中風/短暫性腦缺血發作</li>
+                                <li class="trigger">4) 周邊動脈疾病</li>
+                                <li class="no-trigger">5) 以上皆無 ✗</li>
+                            </ul>
+                        </div>
+                        <div class="q-card">
+                            <div class="q-card-header">
+                                <span class="q-num">Q22</span>
+                                <span class="q-name">顯著斑塊負擔（≥50%狹窄）</span>
+                            </div>
+                            <ul class="q-options">
+                                <li class="trigger">1) 冠狀動脈血管攝影</li>
+                                <li class="trigger">2) 冠狀動脈/周邊動脈電腦斷層</li>
+                                <li class="trigger">3) 頸動脈/周邊動脈超音波</li>
+                                <li class="no-trigger">4) 以上皆無 ✗</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 高風險詳細 -->
+                <div class="flow-card">
+                    <h3 class="flow-title"><span class="level-badge high">高風險</span> 判定條件</h3>
+                    <div class="flow-premise">前提：不符合【極高】【非常高】。符合以下任一條件即判定</div>
+
+                    <div class="condition-boxes">
+                        <div class="condition-box">
+                            <div class="condition-label">條件一</div>
+                            <div class="condition-content">
+                                <strong>Q15 糖尿病診斷 = 是</strong>
+                            </div>
+                        </div>
+                        <div class="condition-box">
+                            <div class="condition-label">條件二</div>
+                            <div class="condition-content">
+                                <strong>慢性腎臟病（CKD）</strong><br>
+                                Q18 = 是 或 Q19 &lt; 60 或 Q20 ≥ 30
+                            </div>
+                        </div>
+                        <div class="condition-box">
+                            <div class="condition-label">條件三</div>
+                            <div class="condition-content">
+                                <strong>Q11 LDL-C ≥ 190 mg/dL</strong>
+                            </div>
+                        </div>
+                        <div class="condition-box">
+                            <div class="condition-label">條件四</div>
+                            <div class="condition-content">
+                                <strong>心血管風險因子 ≥ 3 項</strong><br>
+                                （見下方因子說明）
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 中/低風險詳細 -->
+                <div class="flow-card">
+                    <h3 class="flow-title"><span class="level-badge medium">中風險</span> / <span class="level-badge low">低風險</span> 判定條件</h3>
+                    <div class="flow-premise">前提：不符合【極高】【非常高】【高】風險條件</div>
+
+                    <div class="risk-compare">
+                        <div class="risk-box medium">
+                            <div class="risk-box-title">【中風險】</div>
+                            <div class="risk-box-condition">心血管風險因子 ≥ 2 項</div>
+                            <div class="risk-box-target">LDL-C 目標 &lt; 130 mg/dL</div>
+                        </div>
+                        <div class="risk-box low">
+                            <div class="risk-box-title">【低風險】</div>
+                            <div class="risk-box-condition">心血管風險因子 0-1 項</div>
+                            <div class="risk-box-target">LDL-C 目標 &lt; 160 mg/dL</div>
+                        </div>
+                    </div>
+
+                    <!-- 心血管風險因子 & 代謝症候群並排 -->
+                    <div class="factors-row">
+                        <div class="factor-card">
+                            <h4 class="factor-title">心血管風險因子（共 6 項）</h4>
+                            <ul class="factor-list-detail">
+                                <li>
+                                    <span class="factor-num">①</span>
+                                    <span class="factor-name">高血壓</span>
+                                    <span class="factor-logic">Q8=有 或 Q9≥140 或 Q10≥90</span>
+                                </li>
+                                <li>
+                                    <span class="factor-num">②</span>
+                                    <span class="factor-name">年齡達閾值</span>
+                                    <span class="factor-logic">男≥45歲、女≥55歲</span>
+                                </li>
+                                <li>
+                                    <span class="factor-num">③</span>
+                                    <span class="factor-name">早發性冠心病家族史</span>
+                                    <span class="factor-logic">Q7=有</span>
+                                </li>
+                                <li>
+                                    <span class="factor-num">④</span>
+                                    <span class="factor-name">HDL-C 偏低</span>
+                                    <span class="factor-logic">男&lt;40、女&lt;50 mg/dL</span>
+                                </li>
+                                <li>
+                                    <span class="factor-num">⑤</span>
+                                    <span class="factor-name">抽菸</span>
+                                    <span class="factor-logic">Q6=是</span>
+                                </li>
+                                <li>
+                                    <span class="factor-num">⑥</span>
+                                    <span class="factor-name">代謝症候群</span>
+                                    <span class="factor-logic">右側 5 項中符合 ≥3 項</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="factor-card meta">
+                            <h4 class="factor-title">代謝症候群構成條件（5 項中 ≥ 3 項）</h4>
+                            <ul class="factor-list-detail">
+                                <li>
+                                    <span class="factor-num">❶</span>
+                                    <span class="factor-name">腹部肥胖</span>
+                                    <span class="factor-logic">男腰圍≥90cm、女≥80cm</span>
+                                </li>
+                                <li>
+                                    <span class="factor-num">❷</span>
+                                    <span class="factor-name">血壓偏高或治療中</span>
+                                    <span class="factor-logic">Q8=有 或 Q9≥130 或 Q10≥85</span>
+                                </li>
+                                <li>
+                                    <span class="factor-num">❸</span>
+                                    <span class="factor-name">空腹血糖偏高或用藥</span>
+                                    <span class="factor-logic">Q16=是 或 Q17≥100</span>
+                                </li>
+                                <li>
+                                    <span class="factor-num">❹</span>
+                                    <span class="factor-name">TG 偏高或用藥</span>
+                                    <span class="factor-logic">Q13≥150 或 Q14=有</span>
+                                </li>
+                                <li>
+                                    <span class="factor-num">❺</span>
+                                    <span class="factor-name">HDL-C 偏低</span>
+                                    <span class="factor-logic">男&lt;40、女&lt;50 mg/dL</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 判定範例 -->
+                <div class="flow-card examples">
+                    <h3 class="flow-title">判定範例</h3>
+
+                    <div class="example-cards">
+                        <div class="example-card">
+                            <div class="example-header">案例 A</div>
+                            <div class="example-input">50歲男性、抽菸、無其他風險因子</div>
+                            <div class="example-process">
+                                → 命中 ② 年齡（男≥45歲）+ ⑤ 抽菸 = <strong>2 項</strong>
+                            </div>
+                            <div class="example-result medium">
+                                → 判定為【中風險】<br>
+                                → LDL-C 目標 &lt; 130 mg/dL
+                            </div>
+                        </div>
+                        <div class="example-card">
+                            <div class="example-header">案例 B</div>
+                            <div class="example-input">40歲男性、不抽菸、無家族史、血脂血壓正常</div>
+                            <div class="example-process">
+                                → 心血管風險因子 = <strong>0 項</strong>
+                            </div>
+                            <div class="example-result low">
+                                → 判定為【低風險】<br>
+                                → LDL-C 目標 &lt; 160 mg/dL
+                            </div>
+                        </div>
+                        <div class="example-card">
+                            <div class="example-header">案例 C</div>
+                            <div class="example-input">60歲女性、已診斷糖尿病</div>
+                            <div class="example-process">
+                                → Q15 糖尿病 = 是 → 直接命中【高風險】條件一
+                            </div>
+                            <div class="example-result high">
+                                → 判定為【高風險】<br>
+                                → LDL-C 目標 &lt; 100 mg/dL
+                            </div>
+                        </div>
+                        <div class="example-card">
+                            <div class="example-header">案例 D</div>
+                            <div class="example-input">55歲男性、Q23 勾選「一年內曾歷經心肌梗塞」</div>
+                            <div class="example-process">
+                                → Q23 選項 1 命中 → 直接判定【極高風險】
+                            </div>
+                            <div class="example-result extreme-high">
+                                → 判定為【極高風險】<br>
+                                → LDL-C 目標 &lt; 55 mg/dL
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- 底部導航 -->
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" id="btnPrev" onclick="prevStep()">
+                    ← 上一頁
+                </button>
+                <button class="btn btn-primary" id="btnNext" onclick="nextStep()">
+                    下一頁 →
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

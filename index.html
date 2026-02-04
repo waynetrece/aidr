@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIDR 問卷結構調整展示</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft JhengHei", sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            border: none;
+            background: #ecf0f1;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .nav-tab:hover {
+            background: #d5dbdb;
+        }
+
+        .nav-tab.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .comparison-section {
+            display: none;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .comparison-section.active {
+            display: block;
+        }
+
+        .section-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .section-header h2 {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .section-header .change-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-right: 8px;
+        }
+
+        .section-header .change-tag.add {
+            background: #27ae60;
+        }
+
+        .section-header .change-tag.modify {
+            background: #f39c12;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .comparison-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .comparison-card.before {
+            border-color: #e74c3c;
+        }
+
+        .comparison-card.after {
+            border-color: #27ae60;
+        }
+
+        .card-header {
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .comparison-card.before .card-header {
+            background: #fdeaea;
+            color: #c0392b;
+        }
+
+        .comparison-card.after .card-header {
+            background: #e8f8f0;
+            color: #1e8449;
+        }
+
+        .card-body {
+            padding: 20px;
+            background: #fafafa;
+            min-height: 200px;
+        }
+
+        .question-block {
+            margin-bottom: 20px;
+        }
+
+        .question-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #2c3e50;
+        }
+
+        .question-subtitle {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-bottom: 12px;
+        }
+
+        .option-group {
+            margin-left: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .option:hover {
+            background: #ecf0f1;
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .option.new-option {
+            background: #e8f8f0;
+            border: 1px dashed #27ae60;
+        }
+
+        .option.new-option::after {
+            content: "新增";
+            font-size: 11px;
+            background: #27ae60;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 10px;
+        }
+
+        .sub-questions {
+            margin-left: 30px;
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff;
+            border-left: 3px solid #3498db;
+            border-radius: 0 8px 8px 0;
+            display: none;
+        }
+
+        .sub-questions.visible {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sub-question-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+
+        .mapping-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .mapping-info h3 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .mapping-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .mapping-table th,
+        .mapping-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .mapping-table th {
+            background: #ecf0f1;
+            font-weight: 600;
+        }
+
+        .mapping-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .arrow {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .legend {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        .legend-color.new {
+            background: #27ae60;
+        }
+
+        .legend-color.modified {
+            background: #f39c12;
+        }
+
+        .legend-color.split {
+            background: #9b59b6;
+        }
+
+        .discussion-note {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fef9e7;
+            border: 1px solid #f1c40f;
+            border-radius: 8px;
+        }
+
+        .discussion-note h4 {
+            color: #d68910;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .discussion-note p {
+            font-size: 13px;
+            color: #7d6608;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .summary-card h4 {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+        }
+
+        .summary-card .number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .summary-card.total {
+            background: #3498db;
+            color: white;
+            border: none;
+        }
+
+        .summary-card.total h4,
+        .summary-card.total .number {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AIDR 問卷結構調整展示</h1>
+            <p>配合高血脂問卷同步，AIDR 問卷需進行的結構調整 | 建立日期：2026-02-04</p>
+        </header>
+
+        <!-- Summary -->
+        <div class="summary-section">
+            <h2>調整摘要</h2>
+            <div class="summary-grid">
+                <div class="summary-card total">
+                    <h4>總調整題數</h4>
+                    <div class="number">6</div>
+                </div>
+                <div class="summary-card">
+                    <h4>結構調整</h4>
+                    <div class="number">4</div>
+                </div>
+                <div class="summary-card">
+                    <h4>新增選項</h4>
+                    <div class="number">2</div>
+                </div>
+                <div class="summary-card">
+                    <h4>待討論</h4>
+                    <div class="number">3</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color new"></div>
+                <span>新增選項</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color modified"></div>
+                <span>結構調整</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color split"></div>
+                <span>題目拆分</span>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-target="q2-1">2-1 抽菸</button>
+            <button class="nav-tab" data-target="q2-2">2-2 家族史</button>
+            <button class="nav-tab" data-target="q3-1">3-1 冠心症檢查</button>
+            <button class="nav-tab" data-target="q3-2">3-2 急性冠心症</button>
+            <button class="nav-tab" data-target="q3-7">3-7 缺血性中風</button>
+            <button class="nav-tab" data-target="q3-8">3-8 周邊動脈疾病</button>
+            <button class="nav-tab" data-target="discussion">⚠️ 待討論</button>
+        </div>
+
+        <!-- 2-1 抽菸 -->
+        <div class="comparison-section active" id="q2-1">
+            <div class="section-header">
+                <h2>2-1. 抽菸題目</h2>
+                <span class="change-tag modify">結構調整</span>
+                <span class="change-tag add">新增子題</span>
+                <p style="margin-top: 10px; color: #7f8c8d;">對應高血脂 Q6：目前是否抽菸</p>
+            </div>
+
+            <div class="comparison-grid">
+                <!-- Before -->
+                <div class="comparison-card before">
+                    <div class="card-header">調整前</div>
+                    <div class="card-body">
+                        <div class="question-block">
+                            <div class="question-title">2-1. 是否吸菸？</div>
+                            <div class="option-group">
+                                <div class="option">
+                                    <input type="radio" name="before-2-1" id="before-2-1-1">
+                                    <label for="before-2-1-1">無（沒有吸煙習慣）</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="before-2-1" id="before-2-1-2">
+                                    <label for="before-2-1-2">已經戒菸超過一個月</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="before-2-1" id="before-2-1-3" onchange="toggleSubQuestion('before-2-1-sub', this.checked)">
+                                    <label for="before-2-1-3">一個月內仍有吸菸</label>
+                                </div>
+                            </div>
+
+                            <div class="sub-questions visible" id="before-2-1-sub">
+                                <div class="sub-question-title">2-1-1. 平均抽菸量</div>
+                                <div class="option-group">
+                                    <div class="option">
+                                        <input type="radio" name="before-2-1-1" id="before-2-1-1-a">
+                                        <label for="before-2-1-1-a">每天≧1包</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="before-2-1-1" id="before-2-1-1-b">
+                                        <label for="before-2-1-1-b">每天＜1包</label>
+                                    </div>
+                                </div>
+
+                                <div class="sub-question-title" style="margin-top: 15px;">2-1-2. 抽菸幾年</div>
+                                <div class="option-group">
+                                    <div class="option">
+                                        <input type="radio" name="before-2-1-2" id="before-2-1-2-a">
+                                        <label for="before-2-1-2-a">少於1年</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="before-2-1-2" id="before-2-1-2-b">
+                                        <label for="before-2-1-2-b">1-2年</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="before-2-1-2" id="before-2-1-2-c">
+                                        <label for="before-2-1-2-c">3-5年</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="before-2-1-2" id="before-2-1-2-d">
+                                        <label for="before-2-1-2-d">6-10年</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="before-2-1-2" id="before-2-1-2-e">
+                                        <label for="before-2-1-2-e">10年以上</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- After -->
+                <div class="comparison-card after">
+                    <div class="card-header">調整後 ✓</div>
+                    <div class="card-body">
+                        <div class="question-block">
+                            <div class="question-title">2-1. 是否抽菸？</div>
+                            <div class="option-group">
+                                <div class="option">
+                                    <input type="radio" name="after-2-1" id="after-2-1-1" onchange="toggleSubQuestion('after-2-1-sub', false)">
+                                    <label for="after-2-1-1">否（從未抽菸）</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="after-2-1" id="after-2-1-2" onchange="toggleSubQuestion('after-2-1-sub', true)">
+                                    <label for="after-2-1-2">是（曾經或目前有抽菸）</label>
+                                </div>
+                            </div>
+
+                            <div class="sub-questions visible" id="after-2-1-sub">
+                                <div class="sub-question-title">2-1-1. 目前抽菸狀態</div>
+                                <div class="option-group">
+                                    <div class="option">
+                                        <input type="radio" name="after-2-1-1" id="after-2-1-1-a">
+                                        <label for="after-2-1-1-a">一個月內仍有吸菸</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="after-2-1-1" id="after-2-1-1-b">
+                                        <label for="after-2-1-1-b">已經戒菸超過一個月</label>
+                                    </div>
+                                </div>
+
+                                <div class="sub-question-title" style="margin-top: 15px;">2-1-2. 平均抽菸量</div>
+                                <div class="option-group">
+                                    <div class="option">
+                                        <input type="radio" name="after-2-1-2" id="after-2-1-2-a">
+                                        <label for="after-2-1-2-a">每天≧1包</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="after-2-1-2" id="after-2-1-2-b">
+                                        <label for="after-2-1-2-b">每天＜1包</label>
+                                    </div>
+                                </div>
+
+                                <div class="sub-question-title" style="margin-top: 15px;">2-1-3. 抽菸幾年</div>
+                                <div class="option-group">
+                                    <div class="option">
+                                        <input type="radio" name="after-2-1-3" id="after-2-1-3-a">
+                                        <label for="after-2-1-3-a">少於1年</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="after-2-1-3" id="after-2-1-3-b">
+                                        <label for="after-2-1-3-b">1-2年</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="after-2-1-3" id="after-2-1-3-c">
+                                        <label for="after-2-1-3-c">3-5年</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="after-2-1-3" id="after-2-1-3-d">
+                                        <label for="after-2-1-3-d">6-10年</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="after-2-1-3" id="after-2-1-3-e">
+                                        <label for="after-2-1-3-e">10年以上</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mapping-info">
+                <h3>對應邏輯</h3>
+                <table class="mapping-table">
+                    <tr>
+                        <th>AIDR 答案</th>
+                        <th></th>
+                        <th>高血脂 Q6</th>
+                    </tr>
+                    <tr>
+                        <td>否（從未抽菸）</td>
+                        <td class="arrow">→</td>
+                        <td>否</td>
+                    </tr>
+                    <tr>
+                        <td>是（任何子選項）</td>
+                        <td class="arrow">→</td>
+                        <td>是</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 2-2 家族史 -->
+        <div class="comparison-section" id="q2-2">
+            <div class="section-header">
+                <h2>2-2. 家族史題目</h2>
+                <span class="change-tag add">新增選項</span>
+                <p style="margin-top: 10px; color: #7f8c8d;">對應高血脂 Q7：早發性冠心病家族史</p>
+            </div>
+
+            <div class="comparison-grid">
+                <!-- Before -->
+                <div class="comparison-card before">
+                    <div class="card-header">調整前</div>
+                    <div class="card-body">
+                        <div class="question-block">
+                            <div class="question-title">2-2. 家族史（一等親年輕時心血管疾病）</div>
+                            <div class="option-group">
+                                <div class="option">
+                                    <input type="radio" name="before-2-2" id="before-2-2-1">
+                                    <label for="before-2-2-1">是</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="before-2-2" id="before-2-2-2">
+                                    <label for="before-2-2-2">否</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- After -->
+                <div class="comparison-card after">
+                    <div class="card-header">調整後 ✓</div>
+                    <div class="card-body">
+                        <div class="question-block">
+                            <div class="question-title">2-2. 家族史（一等親年輕時心血管疾病）</div>
+                            <div class="question-subtitle">（父親/兄弟 55 歲前或母親/姊妹 65 歲前確診冠心病）</div>
+                            <div class="option-group">
+                                <div class="option">
+                                    <input type="radio" name="after-2-2" id="after-2-2-1">
+                                    <label for="after-2-2-1">是</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="after-2-2" id="after-2-2-2">
+                                    <label for="after-2-2-2">否</label>
+                                </div>
+                                <div class="option new-option">
+                                    <input type="radio" name="after-2-2" id="after-2-2-3">
+                                    <label for="after-2-2-3">不知道</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mapping-info">
+                <h3>對應邏輯</h3>
+                <table class="mapping-table">
+                    <tr>
+                        <th>AIDR 答案</th>
+                        <th></th>
+                        <th>高血脂 Q7</th>
+                    </tr>
+                    <tr>
+                        <td>是</td>
+                        <td class="arrow">→</td>
+                        <td>有</td>
+                    </tr>
+                    <tr>
+                        <td>否</td>
+                        <td class="arrow">→</td>
+                        <td>無</td>
+                    </tr>
+                    <tr>
+                        <td>不知道</td>
+                        <td class="arrow">→</td>
+                        <td>無</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3-1 冠心症檢查 -->
+        <div class="comparison-section" id="q3-1">
+            <div class="section-header">
+                <h2>3-1. 冠心症檢查題目</h2>
+                <span class="change-tag" style="background: #9b59b6;">題目拆分</span>
+                <span class="change-tag modify">重新編號</span>
+                <p style="margin-top: 10px; color: #7f8c8d;">對應高血脂 Q22：顯著斑塊負擔（≥50%直徑狹窄）</p>
+            </div>
+
+            <div class="comparison-grid">
+                <!-- Before -->
+                <div class="comparison-card before">
+                    <div class="card-header">調整前</div>
+                    <div class="card-body">
+                        <div class="question-block">
+                            <div class="question-title">3-1. 是否曾被診斷有冠心症</div>
+                            <div class="option-group">
+                                <div class="option">
+                                    <input type="radio" name="before-3-1" id="before-3-1-1" onchange="toggleSubQuestion('before-3-1-sub', true)">
+                                    <label for="before-3-1-1">是</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="before-3-1" id="before-3-1-2" onchange="toggleSubQuestion('before-3-1-sub', false)">
+                                    <label for="before-3-1-2">否</label>
+                                </div>
+                            </div>
+
+                            <div class="sub-questions visible" id="before-3-1-sub">
+                                <div class="sub-question-title">3-1-1. 是否曾接受電腦斷層或心導管血管攝影</div>
+                                <div class="question-subtitle" style="color: #e74c3c;">（合併在一起）</div>
+                                <div class="option-group">
+                                    <div class="option">
+                                        <input type="radio" name="before-3-1-1" id="before-3-1-1-a">
+                                        <label for="before-3-1-1-a">是，結果異常</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="before-3-1-1" id="before-3-1-1-b">
+                                        <label for="before-3-1-1-b">是，結果正常</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="before-3-1-1" id="before-3-1-1-c">
+                                        <label for="before-3-1-1-c">是，結果不知</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="before-3-1-1" id="before-3-1-1-d">
+                                        <label for="before-3-1-1-d">未做過</label>
+                                    </div>
+                                </div>
+
+                                <div class="sub-question-title" style="margin-top: 15px;">3-1-2. 是否曾接受運動心電圖檢查</div>
+                                <div class="option-group">
+                                    <div class="option">
+                                        <input type="radio" name="before-3-1-2" id="before-3-1-2-a">
+                                        <label for="before-3-1-2-a">是，結果異常</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="before-3-1-2" id="before-3-1-2-b">
+                                        <label for="before-3-1-2-b">是，結果正常</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="before-3-1-2" id="before-3-1-2-c">
+                                        <label for="before-3-1-2-c">是，結果不知</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="before-3-1-2" id="before-3-1-2-d">
+                                        <label for="before-3-1-2-d">未做過</label>
+                                    </div>
+                                </div>
+
+                                <div class="sub-question-title" style="margin-top: 15px;">3-1-3. 是否曾接受心肌灌流掃描</div>
+                                <div class="option-group">
+                                    <div class="option">
+                                        <input type="radio" name="before-3-1-3" id="before-3-1-3-a">
+                                        <label for="before-3-1-3-a">是，結果異常</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="before-3-1-3" id="before-3-1-3-b">
+                                        <label for="before-3-1-3-b">是，結果正常</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="before-3-1-3" id="before-3-1-3-c">
+                                        <label for="before-3-1-3-c">是，結果不知</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="before-3-1-3" id="before-3-1-3-d">
+                                        <label for="before-3-1-3-d">未做過</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- After -->
+                <div class="comparison-card after">
+                    <div class="card-header">調整後 ✓</div>
+                    <div class="card-body">
+                        <div class="question-block">
+                            <div class="question-title">3-1. 是否曾被診斷有冠心症</div>
+                            <div class="option-group">
+                                <div class="option">
+                                    <input type="radio" name="after-3-1" id="after-3-1-1" onchange="toggleSubQuestion('after-3-1-sub', true)">
+                                    <label for="after-3-1-1">是</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="after-3-1" id="after-3-1-2" onchange="toggleSubQuestion('after-3-1-sub', false)">
+                                    <label for="after-3-1-2">否</label>
+                                </div>
+                            </div>
+
+                            <div class="sub-questions visible" id="after-3-1-sub">
+                                <!-- 3-1-1 心導管 -->
+                                <div style="background: #e8f8f0; padding: 12px; border-radius: 8px; margin-bottom: 15px;">
+                                    <div class="sub-question-title">3-1-1. 是否曾接受心導管血管攝影檢查</div>
+                                    <div class="question-subtitle" style="color: #27ae60;">← 新（原拆分）</div>
+                                    <div class="option-group">
+                                        <div class="option">
+                                            <input type="radio" name="after-3-1-1" id="after-3-1-1-y" onchange="toggleSubQuestion('after-3-1-1-result', true)">
+                                            <label for="after-3-1-1-y">是</label>
+                                        </div>
+                                        <div class="option">
+                                            <input type="radio" name="after-3-1-1" id="after-3-1-1-n" onchange="toggleSubQuestion('after-3-1-1-result', false)">
+                                            <label for="after-3-1-1-n">未做過</label>
+                                        </div>
+                                    </div>
+                                    <div class="sub-questions visible" id="after-3-1-1-result" style="margin-left: 15px; border-color: #27ae60;">
+                                        <div class="sub-question-title">3-1-1-1. 檢查結果</div>
+                                        <div class="option-group">
+                                            <div class="option"><input type="radio" name="after-3-1-1-r"><label>結果異常</label></div>
+                                            <div class="option"><input type="radio" name="after-3-1-1-r"><label>結果正常</label></div>
+                                            <div class="option"><input type="radio" name="after-3-1-1-r"><label>結果不知</label></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 3-1-2 電腦斷層 -->
+                                <div style="background: #e8f8f0; padding: 12px; border-radius: 8px; margin-bottom: 15px;">
+                                    <div class="sub-question-title">3-1-2. 是否曾接受冠狀動脈/周邊動脈電腦斷層檢查</div>
+                                    <div class="question-subtitle" style="color: #27ae60;">← 新（原拆分）</div>
+                                    <div class="option-group">
+                                        <div class="option">
+                                            <input type="radio" name="after-3-1-2" id="after-3-1-2-y" onchange="toggleSubQuestion('after-3-1-2-result', true)">
+                                            <label for="after-3-1-2-y">是</label>
+                                        </div>
+                                        <div class="option">
+                                            <input type="radio" name="after-3-1-2" id="after-3-1-2-n" onchange="toggleSubQuestion('after-3-1-2-result', false)">
+                                            <label for="after-3-1-2-n">未做過</label>
+                                        </div>
+                                    </div>
+                                    <div class="sub-questions visible" id="after-3-1-2-result" style="margin-left: 15px; border-color: #27ae60;">
+                                        <div class="sub-question-title">3-1-2-1. 檢查結果</div>
+                                        <div class="option-group">
+                                            <div class="option"><input type="radio" name="after-3-1-2-r"><label>結果異常</label></div>
+                                            <div class="option"><input type="radio" name="after-3-1-2-r"><label>結果正常</label></div>
+                                            <div class="option"><input type="radio" name="after-3-1-2-r"><label>結果不知</label></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 3-1-3 運動心電圖 -->
+                                <div style="padding: 12px; border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 15px;">
+                                    <div class="sub-question-title">3-1-3. 是否曾接受運動心電圖檢查</div>
+                                    <div class="question-subtitle">← 原 3-1-2</div>
+                                    <div class="option-group">
+                                        <div class="option">
+                                            <input type="radio" name="after-3-1-3" id="after-3-1-3-y" onchange="toggleSubQuestion('after-3-1-3-result', true)">
+                                            <label for="after-3-1-3-y">是</label>
+                                        </div>
+                                        <div class="option">
+                                            <input type="radio" name="after-3-1-3" id="after-3-1-3-n" onchange="toggleSubQuestion('after-3-1-3-result', false)">
+                                            <label for="after-3-1-3-n">未做過</label>
+                                        </div>
+                                    </div>
+                                    <div class="sub-questions visible" id="after-3-1-3-result" style="margin-left: 15px;">
+                                        <div class="sub-question-title">3-1-3-1. 檢查結果</div>
+                                        <div class="option-group">
+                                            <div class="option"><input type="radio" name="after-3-1-3-r"><label>結果異常</label></div>
+                                            <div class="option"><input type="radio" name="after-3-1-3-r"><label>結果正常</label></div>
+                                            <div class="option"><input type="radio" name="after-3-1-3-r"><label>結果不知</label></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 3-1-4 心肌灌流 -->
+                                <div style="padding: 12px; border: 1px solid #e0e0e0; border-radius: 8px;">
+                                    <div class="sub-question-title">3-1-4. 是否曾接受心肌灌流掃描</div>
+                                    <div class="question-subtitle">← 原 3-1-3</div>
+                                    <div class="option-group">
+                                        <div class="option">
+                                            <input type="radio" name="after-3-1-4" id="after-3-1-4-y" onchange="toggleSubQuestion('after-3-1-4-result', true)">
+                                            <label for="after-3-1-4-y">是</label>
+                                        </div>
+                                        <div class="option">
+                                            <input type="radio" name="after-3-1-4" id="after-3-1-4-n" onchange="toggleSubQuestion('after-3-1-4-result', false)">
+                                            <label for="after-3-1-4-n">未做過</label>
+                                        </div>
+                                    </div>
+                                    <div class="sub-questions visible" id="after-3-1-4-result" style="margin-left: 15px;">
+                                        <div class="sub-question-title">3-1-4-1. 檢查結果</div>
+                                        <div class="option-group">
+                                            <div class="option"><input type="radio" name="after-3-1-4-r"><label>結果異常</label></div>
+                                            <div class="option"><input type="radio" name="after-3-1-4-r"><label>結果正常</label></div>
+                                            <div class="option"><input type="radio" name="after-3-1-4-r"><label>結果不知</label></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mapping-info">
+                <h3>對應高血脂 Q22</h3>
+                <table class="mapping-table">
+                    <tr>
+                        <th>AIDR 答案</th>
+                        <th></th>
+                        <th>高血脂 Q22</th>
+                    </tr>
+                    <tr>
+                        <td>3-1-1 = 是 且 結果異常</td>
+                        <td class="arrow">→</td>
+                        <td>勾選 選項1（心導管血管攝影）</td>
+                    </tr>
+                    <tr>
+                        <td>3-1-2 = 是 且 結果異常</td>
+                        <td class="arrow">→</td>
+                        <td>勾選 選項2（電腦斷層）</td>
+                    </tr>
+                    <tr>
+                        <td>未做過 或 結果正常/不知</td>
+                        <td class="arrow">→</td>
+                        <td>不勾選</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 20px;">編號變更對照</h3>
+                <table class="mapping-table">
+                    <tr>
+                        <th>原編號</th>
+                        <th></th>
+                        <th>新編號</th>
+                        <th>題目</th>
+                    </tr>
+                    <tr>
+                        <td>3-1-1（合併）</td>
+                        <td class="arrow">→</td>
+                        <td>3-1-1</td>
+                        <td>心導管血管攝影</td>
+                    </tr>
+                    <tr>
+                        <td>3-1-1（合併）</td>
+                        <td class="arrow">→</td>
+                        <td>3-1-2</td>
+                        <td>電腦斷層</td>
+                    </tr>
+                    <tr>
+                        <td>3-1-2</td>
+                        <td class="arrow">→</td>
+                        <td>3-1-3</td>
+                        <td>運動心電圖</td>
+                    </tr>
+                    <tr>
+                        <td>3-1-3</td>
+                        <td class="arrow">→</td>
+                        <td>3-1-4</td>
+                        <td>心肌灌流掃描</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3-2 急性冠心症 -->
+        <div class="comparison-section" id="q3-2">
+            <div class="section-header">
+                <h2>3-2. 急性冠心症/心肌梗塞題目</h2>
+                <span class="change-tag modify">結構調整</span>
+                <span class="change-tag add">新增選項</span>
+                <p style="margin-top: 10px; color: #7f8c8d;">對應高血脂 Q21 選項1、Q23 選項1-4</p>
+            </div>
+
+            <div class="comparison-grid">
+                <!-- Before -->
+                <div class="comparison-card before">
+                    <div class="card-header">調整前</div>
+                    <div class="card-body">
+                        <div class="question-block">
+                            <div class="question-title">3-2. 是否曾被診斷過急性冠心症/心肌梗塞</div>
+                            <div class="option-group">
+                                <div class="option">
+                                    <input type="radio" name="before-3-2" id="before-3-2-1">
+                                    <label for="before-3-2-1">是，兩次或以上</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="before-3-2" id="before-3-2-2">
+                                    <label for="before-3-2-2">是，一次</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="before-3-2" id="before-3-2-3">
+                                    <label for="before-3-2-3">否</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- After -->
+                <div class="comparison-card after">
+                    <div class="card-header">調整後 ✓</div>
+                    <div class="card-body">
+                        <div class="question-block">
+                            <div class="question-title">3-2. 是否曾被診斷過急性冠心症/心肌梗塞</div>
+                            <div class="option-group">
+                                <div class="option">
+                                    <input type="radio" name="after-3-2" id="after-3-2-1" onchange="toggleSubQuestion('after-3-2-sub', true)">
+                                    <label for="after-3-2-1">是</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="after-3-2" id="after-3-2-2" onchange="toggleSubQuestion('after-3-2-sub', false)">
+                                    <label for="after-3-2-2">否</label>
+                                </div>
+                            </div>
+
+                            <div class="sub-questions visible" id="after-3-2-sub">
+                                <div class="sub-question-title">3-2-1. 請勾選符合的狀況（可複選）</div>
+                                <div class="option-group">
+                                    <div class="option">
+                                        <input type="checkbox" id="after-3-2-1-a">
+                                        <label for="after-3-2-1-a">一年內曾歷經心肌梗塞</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="checkbox" id="after-3-2-1-b">
+                                        <label for="after-3-2-1-b">≥兩次心肌梗塞病史</label>
+                                    </div>
+                                    <div class="option new-option">
+                                        <input type="checkbox" id="after-3-2-1-c">
+                                        <label for="after-3-2-1-c">多支冠狀動脈阻塞</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mapping-info">
+                <h3>對應邏輯</h3>
+                <table class="mapping-table">
+                    <tr>
+                        <th>AIDR 答案</th>
+                        <th></th>
+                        <th>高血脂</th>
+                    </tr>
+                    <tr>
+                        <td>3-2 = 是</td>
+                        <td class="arrow">→</td>
+                        <td>Q21 選項1 勾選「急性冠心症病史」</td>
+                    </tr>
+                    <tr>
+                        <td>3-2-1 勾選「一年內」</td>
+                        <td class="arrow">→</td>
+                        <td>Q23 選項1 勾選</td>
+                    </tr>
+                    <tr>
+                        <td>3-2-1 勾選「≥兩次」</td>
+                        <td class="arrow">→</td>
+                        <td>Q23 選項2 勾選</td>
+                    </tr>
+                    <tr>
+                        <td>3-2-1 勾選「多支」</td>
+                        <td class="arrow">→</td>
+                        <td>Q23 選項3 勾選</td>
+                    </tr>
+                    <tr>
+                        <td>3-2 = 是 且 3-10 = 是</td>
+                        <td class="arrow">→</td>
+                        <td>Q23 選項4 勾選（急性冠心症合併糖尿病）</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3-7 缺血性中風 -->
+        <div class="comparison-section" id="q3-7">
+            <div class="section-header">
+                <h2>3-7. 缺血性中風題目</h2>
+                <span class="change-tag modify">題目名稱調整</span>
+                <span class="change-tag modify">結構調整</span>
+                <p style="margin-top: 10px; color: #7f8c8d;">對應高血脂 Q21 選項3</p>
+            </div>
+
+            <div class="comparison-grid">
+                <!-- Before -->
+                <div class="comparison-card before">
+                    <div class="card-header">調整前</div>
+                    <div class="card-body">
+                        <div class="question-block">
+                            <div class="question-title">3-7. 是否曾被診斷有缺血性中風</div>
+                            <div class="option-group">
+                                <div class="option">
+                                    <input type="radio" name="before-3-7" id="before-3-7-1">
+                                    <label for="before-3-7-1">是，兩次或以上</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="before-3-7" id="before-3-7-2">
+                                    <label for="before-3-7-2">是，一次</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="before-3-7" id="before-3-7-3">
+                                    <label for="before-3-7-3">無</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- After -->
+                <div class="comparison-card after">
+                    <div class="card-header">調整後 ✓</div>
+                    <div class="card-body">
+                        <div class="question-block">
+                            <div class="question-title">3-7. 是否曾被診斷有缺血性中風/短暫性腦缺血發作合併動脈硬化相關疾病或病史</div>
+                            <div class="question-subtitle" style="color: #27ae60;">← 題目名稱調整</div>
+                            <div class="option-group">
+                                <div class="option">
+                                    <input type="radio" name="after-3-7" id="after-3-7-1" onchange="toggleSubQuestion('after-3-7-sub', true)">
+                                    <label for="after-3-7-1">是</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="after-3-7" id="after-3-7-2" onchange="toggleSubQuestion('after-3-7-sub', false)">
+                                    <label for="after-3-7-2">無</label>
+                                </div>
+                            </div>
+
+                            <div class="sub-questions visible" id="after-3-7-sub">
+                                <div class="sub-question-title">3-7-1. 發生次數</div>
+                                <div class="option-group">
+                                    <div class="option">
+                                        <input type="radio" name="after-3-7-1" id="after-3-7-1-a">
+                                        <label for="after-3-7-1-a">兩次或以上</label>
+                                    </div>
+                                    <div class="option">
+                                        <input type="radio" name="after-3-7-1" id="after-3-7-1-b">
+                                        <label for="after-3-7-1-b">一次</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mapping-info">
+                <h3>對應邏輯</h3>
+                <table class="mapping-table">
+                    <tr>
+                        <th>AIDR 答案</th>
+                        <th></th>
+                        <th>高血脂 Q21 選項3</th>
+                    </tr>
+                    <tr>
+                        <td>3-7 = 是</td>
+                        <td class="arrow">→</td>
+                        <td>勾選「缺血性中風/短暫性腦缺血發作」</td>
+                    </tr>
+                    <tr>
+                        <td>3-7 = 無</td>
+                        <td class="arrow">→</td>
+                        <td>不勾選</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3-8 周邊動脈疾病 -->
+        <div class="comparison-section" id="q3-8">
+            <div class="section-header">
+                <h2>3-8. 周邊動脈疾病題目</h2>
+                <span class="change-tag modify">題目名稱調整</span>
+                <p style="margin-top: 10px; color: #7f8c8d;">對應高血脂 Q21 選項4、Q23 選項5</p>
+            </div>
+
+            <div class="comparison-grid">
+                <!-- Before -->
+                <div class="comparison-card before">
+                    <div class="card-header">調整前</div>
+                    <div class="card-body">
+                        <div class="question-block">
+                            <div class="question-title">3-8. 是否曾被診斷有周邊動脈疾病</div>
+                            <div class="option-group">
+                                <div class="option">
+                                    <input type="radio" name="before-3-8" id="before-3-8-1">
+                                    <label for="before-3-8-1">是</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="before-3-8" id="before-3-8-2">
+                                    <label for="before-3-8-2">否</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- After -->
+                <div class="comparison-card after">
+                    <div class="card-header">調整後 ✓</div>
+                    <div class="card-body">
+                        <div class="question-block">
+                            <div class="question-title">3-8. 是否曾被診斷有周邊動脈疾病</div>
+                            <div class="question-subtitle" style="color: #27ae60;">（曾接受血管再通術、有間歇性跛行相關症狀或截肢）← 新增說明</div>
+                            <div class="option-group">
+                                <div class="option">
+                                    <input type="radio" name="after-3-8" id="after-3-8-1">
+                                    <label for="after-3-8-1">是</label>
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="after-3-8" id="after-3-8-2">
+                                    <label for="after-3-8-2">否</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mapping-info">
+                <h3>對應邏輯</h3>
+                <table class="mapping-table">
+                    <tr>
+                        <th>AIDR 答案</th>
+                        <th></th>
+                        <th>高血脂</th>
+                    </tr>
+                    <tr>
+                        <td>3-8 = 是</td>
+                        <td class="arrow">→</td>
+                        <td>Q21 選項4 勾選、Q23 選項5 勾選</td>
+                    </tr>
+                    <tr>
+                        <td>3-8 = 否</td>
+                        <td class="arrow">→</td>
+                        <td>不勾選</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 待討論 -->
+        <div class="comparison-section" id="discussion">
+            <div class="section-header">
+                <h2>⚠️ 待與教授討論事項</h2>
+            </div>
+
+            <!-- 議題 1 -->
+            <div class="discussion-note" style="margin-bottom: 20px;">
+                <h4>1. CKD 診斷對應問題（高血脂 Q18）</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                    <div>
+                        <strong>高血脂 Q18：</strong>
+                        <p>是否曾被醫師診斷為慢性腎臟病 (CKD)？</p>
+                        <p>選項：是 / 否 / 不知道</p>
+                    </div>
+                    <div>
+                        <strong>AIDR 3-19：</strong>
+                        <p>是否正在接受血液透析或腹膜透析</p>
+                        <p>選項：是 / 否</p>
+                    </div>
+                </div>
+                <div style="margin-top: 15px; padding: 10px; background: white; border-radius: 6px;">
+                    <strong>問題說明：</strong>
+                    <ul style="margin-top: 8px; margin-left: 20px;">
+                        <li>CKD（慢性腎臟病）是診斷，分 1-5 期</li>
+                        <li>透析是治療方式，通常 CKD 末期（第5期）才需要</li>
+                        <li>正在透析 → 一定有 CKD</li>
+                        <li>有 CKD → 不一定需要透析（可能是早期）</li>
+                    </ul>
+                </div>
+                <div style="margin-top: 15px;">
+                    <strong>待確認選項：</strong>
+                    <ol style="margin-top: 8px; margin-left: 20px;">
+                        <li>選項 A：在 AIDR 3-19 當作默認 CKD 題目，並新增「不知道」選項</li>
+                        <li>選項 B：AIDR 新增一題「是否曾被診斷有慢性腎臟病」</li>
+                        <li>選項 C：維持現況，透析=是 才對應 Q18=是，否則不帶入</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- 議題 2 -->
+            <div class="discussion-note" style="margin-bottom: 20px;">
+                <h4>2. 頸動脈超音波（高血脂 Q22 選項3）</h4>
+                <div style="margin-top: 15px;">
+                    <strong>高血脂 Q22 選項3：</strong>
+                    <p>頸動脈或周邊動脈血管超音波</p>
+                </div>
+                <div style="margin-top: 15px; padding: 10px; background: white; border-radius: 6px;">
+                    <strong>問題說明：</strong>
+                    <p>AIDR 目前沒有對應的題目可以對應此選項</p>
+                </div>
+                <div style="margin-top: 15px;">
+                    <strong>待確認：</strong>
+                    <ul style="margin-top: 8px; margin-left: 20px;">
+                        <li>是否需要在 AIDR 新增此題目？</li>
+                        <li>如果新增，應該放在哪一題下方？（例如 3-1-5？）</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 議題 3 -->
+            <div class="discussion-note">
+                <h4>3. 頸動脈狹窄（高血脂 Q24 選項2）</h4>
+                <div style="margin-top: 15px;">
+                    <strong>高血脂 Q24 選項2：</strong>
+                    <p>頸動脈狹窄</p>
+                </div>
+                <div style="margin-top: 15px; padding: 10px; background: white; border-radius: 6px;">
+                    <strong>目前做法：</strong>
+                    <p>暫時對應到 AIDR 3-8（周邊動脈疾病）</p>
+                </div>
+                <div style="margin-top: 15px;">
+                    <strong>待確認：</strong>
+                    <ul style="margin-top: 8px; margin-left: 20px;">
+                        <li>3-8 題目文字是否需要調整以包含「頸動脈狹窄」？</li>
+                        <li>例如：「是否曾被診斷有周邊動脈疾病或頸動脈狹窄」</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Tab Navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active from all tabs
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                // Add active to clicked tab
+                tab.classList.add('active');
+
+                // Hide all sections
+                document.querySelectorAll('.comparison-section').forEach(s => s.classList.remove('active'));
+                // Show target section
+                const targetId = tab.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // Toggle Sub Questions
+        function toggleSubQuestion(id, show) {
+            const subQ = document.getElementById(id);
+            if (subQ) {
+                if (show) {
+                    subQ.classList.add('visible');
+                } else {
+                    subQ.classList.remove('visible');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIDR ↔ 高血脂 問卷對照完整版</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft JhengHei", sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2d7d6f, #4a9d8e);
+            color: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        /* Stats Dashboard */
+        .stats-dashboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .stats-dashboard {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            font-size: 13px;
+            color: #7f8c8d;
+            white-space: nowrap;
+        }
+
+        .stat-card.total .number { color: #2c3e50; }
+        .stat-card.match .number { color: #4a9d8e; }
+        .stat-card.adjusted .number { color: #f39c12; }
+        .stat-card.discuss .number { color: #e74c3c; }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 10px 20px;
+            border: none;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+
+        .filter-tab:hover {
+            background: #ecf0f1;
+        }
+
+        .filter-tab.active {
+            background: #4a9d8e;
+            color: white;
+        }
+
+        /* Section */
+        .section {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 18px 25px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .section-header:hover {
+            background: #ecf0f1;
+        }
+
+        .section-header h2 {
+            font-size: 16px;
+            color: #2c3e50;
+        }
+
+        .section-header .toggle-icon {
+            font-size: 12px;
+            color: #7f8c8d;
+            transition: transform 0.3s;
+        }
+
+        .section-header.expanded .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            display: none;
+            padding: 0;
+        }
+
+        .section-content.expanded {
+            display: block;
+        }
+
+        /* Mapping Table */
+        .mapping-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .mapping-table th {
+            background: #f1f3f4;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #5f6368;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .mapping-table td {
+            padding: 14px 15px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        .mapping-table tr:hover {
+            background: #fafbfc;
+        }
+
+        .mapping-table tr.adjusted {
+            background: #fff8e6;
+        }
+
+        .mapping-table tr.discuss {
+            background: #fef0f0;
+        }
+
+        .mapping-table tr.hidden {
+            display: none;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .status-badge.match {
+            background: #e8f5f2;
+            color: #2d7d6f;
+        }
+
+        .status-badge.adjusted {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-badge.discuss {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-badge.calc {
+            background: #e8f5f2;
+            color: #2d7d6f;
+        }
+
+        /* Expandable Row */
+        .expandable-row {
+            cursor: pointer;
+        }
+
+        .expandable-row:hover {
+            background: #fff3cd !important;
+        }
+
+        .expand-icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            line-height: 20px;
+            text-align: center;
+            background: #f39c12;
+            color: white;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 8px;
+            transition: transform 0.2s;
+        }
+
+        .expandable-row.expanded .expand-icon {
+            transform: rotate(90deg);
+        }
+
+        /* Detail Panel */
+        .detail-panel {
+            display: none;
+            background: #f8f9fa;
+            border-bottom: 2px solid #f39c12;
+        }
+
+        .detail-panel.visible {
+            display: table-row;
+        }
+
+        .detail-panel td {
+            padding: 0;
+        }
+
+        .detail-content {
+            padding: 25px;
+        }
+
+        /* Interactive Comparison */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 900px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .comparison-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .comparison-card.before {
+            border-color: #e74c3c;
+        }
+
+        .comparison-card.after {
+            border-color: #4a9d8e;
+        }
+
+        .card-header {
+            padding: 12px 18px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .comparison-card.before .card-header {
+            background: #fdeaea;
+            color: #c0392b;
+        }
+
+        .comparison-card.after .card-header {
+            background: #e8f5f2;
+            color: #2d7d6f;
+        }
+
+        .card-body {
+            padding: 18px;
+            background: white;
+        }
+
+        .question-title {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 12px;
+            color: #2c3e50;
+        }
+
+        .question-subtitle {
+            font-size: 13px;
+            color: #4a9d8e;
+            margin-bottom: 12px;
+        }
+
+        .option-group {
+            margin-left: 5px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 8px 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        .option label {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .option.new-option {
+            background: #e8f5f2;
+            border: 1px dashed #4a9d8e;
+        }
+
+        .option.new-option::after {
+            content: "新增";
+            font-size: 10px;
+            background: #4a9d8e;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 10px;
+        }
+
+        .sub-questions {
+            margin-left: 25px;
+            margin-top: 12px;
+            padding: 12px;
+            background: #e8f5f2;
+            border-left: 3px solid #4a9d8e;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .sub-question-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 8px;
+        }
+
+        /* Mapping Logic */
+        .mapping-logic {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .mapping-logic h4 {
+            font-size: 14px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .logic-table {
+            width: 100%;
+            font-size: 13px;
+            border-collapse: collapse;
+        }
+
+        .logic-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .logic-table .arrow {
+            color: #4a9d8e;
+            font-weight: bold;
+            text-align: center;
+            width: 40px;
+        }
+
+        /* eGFR Section */
+        .egfr-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .egfr-section h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .formula-box {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        .params-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .params-table th,
+        .params-table td {
+            padding: 10px 12px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+
+        .params-table th {
+            background: #f8f9fa;
+        }
+
+        /* Discussion Section */
+        .discussion-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .discussion-section h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #e74c3c;
+        }
+
+        .discussion-item {
+            background: #fef9e7;
+            border: 1px solid #f1c40f;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .discussion-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .discussion-item h3 {
+            font-size: 15px;
+            color: #d68910;
+            margin-bottom: 12px;
+        }
+
+        .discussion-item .compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .discussion-item .compare {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .discussion-item .compare > div {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .discussion-item .options {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .discussion-item .options ol {
+            margin-left: 20px;
+        }
+
+        .discussion-item .options li {
+            padding: 5px 0;
+        }
+
+        /* Print styles */
+        @media print {
+            .filter-tabs { display: none; }
+            .section-content { display: block !important; }
+            .detail-panel { display: table-row !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AIDR ↔ 高血脂 問卷對照完整版</h1>
+            <p>建立日期：2026-02-04 ｜ 原則：高血脂問卷不變動，AIDR 做最小幅度調整以達成資料對應</p>
+        </header>
+
+        <!-- Stats Dashboard -->
+        <div class="stats-dashboard">
+            <div class="stat-card total">
+                <div class="number">24</div>
+                <div class="label">高血脂總題數</div>
+            </div>
+            <div class="stat-card match">
+                <div class="number">17</div>
+                <div class="label">✓ 完全對應</div>
+            </div>
+            <div class="stat-card adjusted">
+                <div class="number">6</div>
+                <div class="label">⚙ 已調整</div>
+            </div>
+            <div class="stat-card discuss">
+                <div class="number">3</div>
+                <div class="label">⚠ 待討論</div>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">全部顯示</button>
+            <button class="filter-tab" data-filter="adjusted">只看已調整 (6)</button>
+            <button class="filter-tab" data-filter="discuss">只看待討論 (3)</button>
+        </div>
+
+        <!-- Section 1: 基本資料 Q1-Q10 -->
+        <div class="section">
+            <div class="section-header expanded" onclick="toggleSection(this)">
+                <h2>一、基本資料與生活習慣（Q1-Q10）</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content expanded">
+                <table class="mapping-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;">高血脂</th>
+                            <th style="width: 180px;">高血脂題目</th>
+                            <th style="width: 70px;">AIDR</th>
+                            <th style="width: 180px;">AIDR 題目</th>
+                            <th style="width: 90px;">狀態</th>
+                            <th>備註</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="match-row">
+                            <td>Q1</td>
+                            <td>生理性別</td>
+                            <td>1-3</td>
+                            <td>性別</td>
+                            <td><span class="status-badge match">完全對應</span></td>
+                            <td>男/女</td>
+                        </tr>
+                        <tr class="match-row">
+                            <td>Q2</td>
+                            <td>出生年月日</td>
+                            <td>1-2</td>
+                            <td>出生年月日</td>
+                            <td><span class="status-badge match">完全對應</span></td>
+                            <td>日期格式</td>
+                        </tr>
+                        <tr class="match-row">
+                            <td>Q3</td>
+                            <td>身高</td>
+                            <td>1-5</td>
+                            <td>身高</td>
+                            <td><span class="status-badge match">完全對應</span></td>
+                            <td>公分</td>
+                        </tr>
+                        <tr class="match-row">
+                            <td>Q4</td>
+                            <td>體重</td>
+                            <td>1-6</td>
+                            <td>體重</td>
+                            <td><span class="status-badge match">完全對應</span></td>
+                            <td>公斤</td>
+                        </tr>
+                        <tr class="match-row">
+                            <td>Q5</td>
+                            <td>腰圍</td>
+                            <td>1-7</td>
+                            <td>腰圍</td>
+                            <td><span class="status-badge match">完全對應</span></td>
+                            <td>公分</td>
+                        </tr>
+
+                        <!-- Q6 抽菸 - 可展開 -->
+                        <tr class="adjusted expandable-row" data-detail="detail-q6" onclick="toggleDetail('detail-q6', this)">
+                            <td><span class="expand-icon">▶</span>Q6</td>
+                            <td>目前是否抽菸</td>
+                            <td>2-1</td>
+                            <td>是否抽菸</td>
+                            <td><span class="status-badge adjusted">已調整</span></td>
+                            <td>結構調整 + 新增子題</td>
+                        </tr>
+                        <tr class="detail-panel visible" id="detail-q6">
+                            <td colspan="6">
+                                <div class="detail-content">
+                                    <div class="comparison-grid">
+                                        <div class="comparison-card before">
+                                            <div class="card-header">調整前</div>
+                                            <div class="card-body">
+                                                <div class="question-title">2-1. 是否吸菸？</div>
+                                                <div class="option-group">
+                                                    <div class="option"><input type="radio" name="b-q6" disabled><label>無（沒有吸煙習慣）</label></div>
+                                                    <div class="option"><input type="radio" name="b-q6" disabled><label>已經戒菸超過一個月</label></div>
+                                                    <div class="option"><input type="radio" name="b-q6" disabled><label>一個月內仍有吸菸</label></div>
+                                                </div>
+                                                <div class="sub-questions">
+                                                    <div class="sub-question-title">若選「一個月內仍有吸菸」顯示：</div>
+                                                    <div>2-1-1. 平均抽菸量</div>
+                                                    <div>2-1-2. 抽菸幾年</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="comparison-card after">
+                                            <div class="card-header">調整後 ✓</div>
+                                            <div class="card-body">
+                                                <div class="question-title">2-1. 是否抽菸？</div>
+                                                <div class="option-group">
+                                                    <div class="option"><input type="radio" name="a-q6" disabled><label>否（從未抽菸）</label></div>
+                                                    <div class="option"><input type="radio" name="a-q6" disabled checked><label>是（曾經或目前有抽菸）</label></div>
+                                                </div>
+                                                <div class="sub-questions">
+                                                    <div class="sub-question-title">若選「是」顯示：</div>
+                                                    <div style="margin-bottom: 8px;"><strong>2-1-1. 目前抽菸狀態</strong></div>
+                                                    <div class="option-group">
+                                                        <div class="option"><input type="radio" name="a-q6-1" disabled><label>一個月內仍有吸菸</label></div>
+                                                        <div class="option"><input type="radio" name="a-q6-1" disabled><label>已經戒菸超過一個月</label></div>
+                                                    </div>
+                                                    <div style="margin: 12px 0 8px;"><strong>2-1-2. 平均抽菸量</strong></div>
+                                                    <div class="option-group">
+                                                        <div class="option"><input type="radio" name="a-q6-2" disabled><label>每天≧1包</label></div>
+                                                        <div class="option"><input type="radio" name="a-q6-2" disabled><label>每天＜1包</label></div>
+                                                    </div>
+                                                    <div style="margin: 12px 0 8px;"><strong>2-1-3. 抽菸幾年</strong></div>
+                                                    <div class="option-group">
+                                                        <div class="option"><input type="radio" name="a-q6-3" disabled><label>少於1年</label></div>
+                                                        <div class="option"><input type="radio" name="a-q6-3" disabled><label>1-2年</label></div>
+                                                        <div class="option"><input type="radio" name="a-q6-3" disabled><label>3-5年</label></div>
+                                                        <div class="option"><input type="radio" name="a-q6-3" disabled><label>6-10年</label></div>
+                                                        <div class="option"><input type="radio" name="a-q6-3" disabled><label>10年以上</label></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mapping-logic">
+                                        <h4>對應邏輯</h4>
+                                        <table class="logic-table">
+                                            <tr><td>AIDR 否（從未抽菸）</td><td class="arrow">→</td><td>高血脂 Q6 = 否</td></tr>
+                                            <tr><td>AIDR 是（任何子選項）</td><td class="arrow">→</td><td>高血脂 Q6 = 是</td></tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Q7 家族史 - 可展開 -->
+                        <tr class="adjusted expandable-row" data-detail="detail-q7" onclick="toggleDetail('detail-q7', this)">
+                            <td><span class="expand-icon">▶</span>Q7</td>
+                            <td>早發性冠心病家族史</td>
+                            <td>2-2</td>
+                            <td>家族史</td>
+                            <td><span class="status-badge adjusted">已調整</span></td>
+                            <td>新增「不知道」選項</td>
+                        </tr>
+                        <tr class="detail-panel visible" id="detail-q7">
+                            <td colspan="6">
+                                <div class="detail-content">
+                                    <div class="comparison-grid">
+                                        <div class="comparison-card before">
+                                            <div class="card-header">調整前</div>
+                                            <div class="card-body">
+                                                <div class="question-title">2-2. 家族史（一等親年輕時心血管疾病）</div>
+                                                <div class="option-group">
+                                                    <div class="option"><input type="radio" name="b-q7" disabled><label>是</label></div>
+                                                    <div class="option"><input type="radio" name="b-q7" disabled><label>否</label></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="comparison-card after">
+                                            <div class="card-header">調整後 ✓</div>
+                                            <div class="card-body">
+                                                <div class="question-title">2-2. 家族史（一等親年輕時心血管疾病）</div>
+                                                <div class="question-subtitle">（父親/兄弟 55 歲前或母親/姊妹 65 歲前確診冠心病）</div>
+                                                <div class="option-group">
+                                                    <div class="option"><input type="radio" name="a-q7" disabled><label>是</label></div>
+                                                    <div class="option"><input type="radio" name="a-q7" disabled><label>否</label></div>
+                                                    <div class="option new-option"><input type="radio" name="a-q7" disabled><label>不知道</label></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mapping-logic">
+                                        <h4>對應邏輯</h4>
+                                        <table class="logic-table">
+                                            <tr><td>AIDR 是</td><td class="arrow">→</td><td>高血脂 Q7 = 有</td></tr>
+                                            <tr><td>AIDR 否</td><td class="arrow">→</td><td>高血脂 Q7 = 無</td></tr>
+                                            <tr><td>AIDR 不知道</td><td class="arrow">→</td><td>高血脂 Q7 = 無</td></tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="match-row">
+                            <td>Q8</td>
+                            <td>使用降血壓藥物</td>
+                            <td>4-15</td>
+                            <td>降血壓藥物</td>
+                            <td><span class="status-badge match">完全對應</span></td>
+                            <td>是/否</td>
+                        </tr>
+                        <tr class="match-row">
+                            <td>Q9</td>
+                            <td>收縮壓</td>
+                            <td>1-10</td>
+                            <td>收縮壓</td>
+                            <td><span class="status-badge match">完全對應</span></td>
+                            <td>mmHg</td>
+                        </tr>
+                        <tr class="match-row">
+                            <td>Q10</td>
+                            <td>舒張壓</td>
+                            <td>1-11</td>
+                            <td>舒張壓</td>
+                            <td><span class="status-badge match">完全對應</span></td>
+                            <td>mmHg</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 2: 血脂相關 Q11-Q14 -->
+        <div class="section">
+            <div class="section-header expanded" onclick="toggleSection(this)">
+                <h2>二、血脂相關（Q11-Q14）</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content expanded">
+                <table class="mapping-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;">高血脂</th>
+                            <th style="width: 180px;">高血脂題目</th>
+                            <th style="width: 70px;">AIDR</th>
+                            <th style="width: 180px;">AIDR 題目</th>
+                            <th style="width: 90px;">狀態</th>
+                            <th>備註</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="match-row"><td>Q11</td><td>LDL-C</td><td>5-4</td><td>LDL-C (低密度膽固醇)</td><td><span class="status-badge match">完全對應</span></td><td>mg/dL</td></tr>
+                        <tr class="match-row"><td>Q12</td><td>HDL-C</td><td>5-3</td><td>HDL-C (高密度膽固醇)</td><td><span class="status-badge match">完全對應</span></td><td>mg/dL</td></tr>
+                        <tr class="match-row"><td>Q13</td><td>TG（三酸甘油酯）</td><td>5-5</td><td>TG (三酸甘油脂)</td><td><span class="status-badge match">完全對應</span></td><td>mg/dL</td></tr>
+                        <tr class="match-row"><td>Q14</td><td>使用 TG 藥物</td><td>4-14</td><td>降血脂藥物</td><td><span class="status-badge match">完全對應</span></td><td>Q14=有 → 4-14=是</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 3: 糖尿病相關 Q15-Q17 -->
+        <div class="section">
+            <div class="section-header expanded" onclick="toggleSection(this)">
+                <h2>三、糖尿病相關（Q15-Q17）</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content expanded">
+                <table class="mapping-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;">高血脂</th>
+                            <th style="width: 180px;">高血脂題目</th>
+                            <th style="width: 70px;">AIDR</th>
+                            <th style="width: 180px;">AIDR 題目</th>
+                            <th style="width: 90px;">狀態</th>
+                            <th>備註</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="match-row"><td>Q15</td><td>糖尿病診斷</td><td>3-10</td><td>是否曾被診斷有糖尿病</td><td><span class="status-badge match">完全對應</span></td><td>是/否</td></tr>
+                        <tr class="match-row"><td>Q16</td><td>使用糖尿病藥物</td><td>4-16</td><td>降血糖藥</td><td><span class="status-badge match">完全對應</span></td><td>是/否</td></tr>
+                        <tr class="match-row"><td>Q17</td><td>空腹血糖</td><td>5-7</td><td>GLU AC (飯前血糖)</td><td><span class="status-badge match">完全對應</span></td><td>mg/dL</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 4: 腎臟相關 Q18-Q20 -->
+        <div class="section">
+            <div class="section-header expanded" onclick="toggleSection(this)">
+                <h2>四、腎臟相關（Q18-Q20）</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content expanded">
+                <table class="mapping-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;">高血脂</th>
+                            <th style="width: 180px;">高血脂題目</th>
+                            <th style="width: 70px;">AIDR</th>
+                            <th style="width: 180px;">AIDR 題目</th>
+                            <th style="width: 90px;">狀態</th>
+                            <th>備註</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="discuss"><td>Q18</td><td>CKD 診斷</td><td>3-19</td><td>是否正在接受透析</td><td><span class="status-badge discuss">待討論</span></td><td>透析≠CKD</td></tr>
+                        <tr class="match-row"><td>Q19</td><td>eGFR</td><td>公式</td><td>CRE + 年齡 + 性別 計算</td><td><span class="status-badge calc">公式計算</span></td><td>CKD-EPI 2021</td></tr>
+                        <tr class="match-row"><td>Q20</td><td>UACR</td><td>5-12</td><td>UACR (尿液微白蛋白)</td><td><span class="status-badge match">完全對應</span></td><td>數值</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 5: 風險評估 Q21-Q24 -->
+        <div class="section">
+            <div class="section-header expanded" onclick="toggleSection(this)">
+                <h2>五、風險評估（Q21-Q24）</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content expanded">
+                <table class="mapping-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 100px;">高血脂</th>
+                            <th style="width: 200px;">高血脂題目/選項</th>
+                            <th style="width: 70px;">AIDR</th>
+                            <th style="width: 160px;">AIDR 對應</th>
+                            <th style="width: 90px;">狀態</th>
+                            <th>備註</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Q21 選項1 - 可展開 -->
+                        <tr class="adjusted expandable-row" data-detail="detail-q21-1" onclick="toggleDetail('detail-q21-1', this)">
+                            <td><span class="expand-icon">▶</span><strong>Q21</strong> 選項1</td>
+                            <td>急性冠心症病史</td>
+                            <td>3-2</td>
+                            <td>急性冠心症/心肌梗塞</td>
+                            <td><span class="status-badge adjusted">已調整</span></td>
+                            <td>結構調整</td>
+                        </tr>
+                        <tr class="detail-panel visible" id="detail-q21-1">
+                            <td colspan="6">
+                                <div class="detail-content">
+                                    <div class="comparison-grid">
+                                        <div class="comparison-card before">
+                                            <div class="card-header">調整前</div>
+                                            <div class="card-body">
+                                                <div class="question-title">3-2. 是否曾被診斷過急性冠心症/心肌梗塞</div>
+                                                <div class="option-group">
+                                                    <div class="option"><input type="radio" name="b-q21" disabled><label>是，兩次或以上</label></div>
+                                                    <div class="option"><input type="radio" name="b-q21" disabled><label>是，一次</label></div>
+                                                    <div class="option"><input type="radio" name="b-q21" disabled><label>否</label></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="comparison-card after">
+                                            <div class="card-header">調整後 ✓</div>
+                                            <div class="card-body">
+                                                <div class="question-title">3-2. 是否曾被診斷過急性冠心症/心肌梗塞</div>
+                                                <div class="option-group">
+                                                    <div class="option"><input type="radio" name="a-q21" disabled checked><label>是</label></div>
+                                                    <div class="option"><input type="radio" name="a-q21" disabled><label>否</label></div>
+                                                </div>
+                                                <div class="sub-questions">
+                                                    <div class="sub-question-title">3-2-1. 請勾選符合的狀況（可複選）</div>
+                                                    <div class="option-group">
+                                                        <div class="option"><input type="checkbox" disabled><label>一年內曾歷經心肌梗塞</label></div>
+                                                        <div class="option"><input type="checkbox" disabled><label>≥兩次心肌梗塞病史</label></div>
+                                                        <div class="option new-option"><input type="checkbox" disabled><label>多支冠狀動脈阻塞</label></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="match-row"><td><strong>Q21</strong> 選項2</td><td>接受冠狀動脈血管再通術</td><td>3-3, 3-4</td><td>支架/繞道手術</td><td><span class="status-badge match">完全對應</span></td><td>3-3=是 或 3-4=是</td></tr>
+
+                        <!-- Q21 選項3 - 可展開 -->
+                        <tr class="adjusted expandable-row" data-detail="detail-q21-3" onclick="toggleDetail('detail-q21-3', this)">
+                            <td><span class="expand-icon">▶</span><strong>Q21</strong> 選項3</td>
+                            <td>缺血性中風/短暫性腦缺血發作</td>
+                            <td>3-7</td>
+                            <td>缺血性中風</td>
+                            <td><span class="status-badge adjusted">已調整</span></td>
+                            <td>題目名稱調整</td>
+                        </tr>
+                        <tr class="detail-panel visible" id="detail-q21-3">
+                            <td colspan="6">
+                                <div class="detail-content">
+                                    <div class="comparison-grid">
+                                        <div class="comparison-card before">
+                                            <div class="card-header">調整前</div>
+                                            <div class="card-body">
+                                                <div class="question-title">3-7. 是否曾被診斷有缺血性中風</div>
+                                                <div class="option-group">
+                                                    <div class="option"><input type="radio" name="b-q21-3" disabled><label>是，兩次或以上</label></div>
+                                                    <div class="option"><input type="radio" name="b-q21-3" disabled><label>是，一次</label></div>
+                                                    <div class="option"><input type="radio" name="b-q21-3" disabled><label>無</label></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="comparison-card after">
+                                            <div class="card-header">調整後 ✓</div>
+                                            <div class="card-body">
+                                                <div class="question-title">3-7. 是否曾被診斷有缺血性中風/短暫性腦缺血發作合併動脈硬化相關疾病或病史</div>
+                                                <div class="option-group">
+                                                    <div class="option"><input type="radio" name="a-q21-3" disabled checked><label>是</label></div>
+                                                    <div class="option"><input type="radio" name="a-q21-3" disabled><label>無</label></div>
+                                                </div>
+                                                <div class="sub-questions">
+                                                    <div class="sub-question-title">3-7-1. 發生次數</div>
+                                                    <div class="option-group">
+                                                        <div class="option"><input type="radio" name="a-q21-3-1" disabled><label>兩次或以上</label></div>
+                                                        <div class="option"><input type="radio" name="a-q21-3-1" disabled><label>一次</label></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Q21 選項4 - 可展開 -->
+                        <tr class="adjusted expandable-row" data-detail="detail-q21-4" onclick="toggleDetail('detail-q21-4', this)">
+                            <td><span class="expand-icon">▶</span><strong>Q21</strong> 選項4</td>
+                            <td>周邊動脈疾病</td>
+                            <td>3-8</td>
+                            <td>周邊動脈疾病</td>
+                            <td><span class="status-badge adjusted">已調整</span></td>
+                            <td>新增說明文字</td>
+                        </tr>
+                        <tr class="detail-panel visible" id="detail-q21-4">
+                            <td colspan="6">
+                                <div class="detail-content">
+                                    <div class="comparison-grid">
+                                        <div class="comparison-card before">
+                                            <div class="card-header">調整前</div>
+                                            <div class="card-body">
+                                                <div class="question-title">3-8. 是否曾被診斷有周邊動脈疾病</div>
+                                                <div class="option-group">
+                                                    <div class="option"><input type="radio" name="b-q21-4" disabled><label>是</label></div>
+                                                    <div class="option"><input type="radio" name="b-q21-4" disabled><label>否</label></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="comparison-card after">
+                                            <div class="card-header">調整後 ✓</div>
+                                            <div class="card-body">
+                                                <div class="question-title">3-8. 是否曾被診斷有周邊動脈疾病</div>
+                                                <div class="question-subtitle">（曾接受血管再通術、有間歇性跛行相關症狀或截肢）← 新增說明</div>
+                                                <div class="option-group">
+                                                    <div class="option"><input type="radio" name="a-q21-4" disabled><label>是</label></div>
+                                                    <div class="option"><input type="radio" name="a-q21-4" disabled><label>否</label></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Q22 選項1 - 可展開 -->
+                        <tr class="adjusted expandable-row" data-detail="detail-q22-1" onclick="toggleDetail('detail-q22-1', this)">
+                            <td><span class="expand-icon">▶</span><strong>Q22</strong> 選項1</td>
+                            <td>冠狀動脈血管攝影（心導管）</td>
+                            <td>3-1-1</td>
+                            <td>心導管血管攝影</td>
+                            <td><span class="status-badge adjusted">已調整</span></td>
+                            <td>題目拆分</td>
+                        </tr>
+                        <tr class="detail-panel visible" id="detail-q22-1">
+                            <td colspan="6">
+                                <div class="detail-content">
+                                    <div class="comparison-grid">
+                                        <div class="comparison-card before">
+                                            <div class="card-header">調整前</div>
+                                            <div class="card-body">
+                                                <div class="question-title">3-1-1. 是否曾接受電腦斷層或心導管血管攝影</div>
+                                                <div class="question-subtitle" style="color: #e74c3c;">（合併在一起）</div>
+                                                <div class="option-group">
+                                                    <div class="option"><input type="radio" name="b-q22" disabled><label>是，結果異常</label></div>
+                                                    <div class="option"><input type="radio" name="b-q22" disabled><label>是，結果正常</label></div>
+                                                    <div class="option"><input type="radio" name="b-q22" disabled><label>是，結果不知</label></div>
+                                                    <div class="option"><input type="radio" name="b-q22" disabled><label>未做過</label></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="comparison-card after">
+                                            <div class="card-header">調整後 ✓</div>
+                                            <div class="card-body">
+                                                <div class="question-title">3-1-1. 是否曾接受心導管血管攝影檢查</div>
+                                                <div class="question-subtitle">← 拆分為獨立題目</div>
+                                                <div class="option-group">
+                                                    <div class="option"><input type="radio" name="a-q22" disabled checked><label>是</label></div>
+                                                    <div class="option"><input type="radio" name="a-q22" disabled><label>未做過</label></div>
+                                                </div>
+                                                <div class="sub-questions">
+                                                    <div class="sub-question-title">3-1-1-1. 檢查結果</div>
+                                                    <div class="option-group">
+                                                        <div class="option"><input type="radio" name="a-q22-1" disabled><label>結果異常</label></div>
+                                                        <div class="option"><input type="radio" name="a-q22-1" disabled><label>結果正常</label></div>
+                                                        <div class="option"><input type="radio" name="a-q22-1" disabled><label>結果不知</label></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="adjusted"><td><strong>Q22</strong> 選項2</td><td>冠狀動脈/周邊動脈電腦斷層</td><td>3-1-2</td><td>電腦斷層檢查</td><td><span class="status-badge adjusted">已調整</span></td><td>同上，拆分</td></tr>
+                        <tr class="discuss"><td><strong>Q22</strong> 選項3</td><td>頸動脈或周邊動脈血管超音波</td><td>—</td><td>—</td><td><span class="status-badge discuss">待討論</span></td><td>AIDR 無對應</td></tr>
+
+                        <tr class="match-row"><td><strong>Q23</strong> 選項1</td><td>一年內曾歷經心肌梗塞</td><td>3-2-1</td><td>子選項</td><td><span class="status-badge match">完全對應</span></td><td>勾選此項</td></tr>
+                        <tr class="match-row"><td><strong>Q23</strong> 選項2</td><td>≥兩次心肌梗塞病史</td><td>3-2-1</td><td>子選項</td><td><span class="status-badge match">完全對應</span></td><td>勾選此項</td></tr>
+                        <tr class="adjusted"><td><strong>Q23</strong> 選項3</td><td>多支冠狀動脈阻塞</td><td>3-2-1</td><td>子選項</td><td><span class="status-badge adjusted">新增選項</span></td><td>勾選此項</td></tr>
+                        <tr class="match-row"><td><strong>Q23</strong> 選項4</td><td>急性冠心症合併糖尿病</td><td>3-2+3-10</td><td>組合判斷</td><td><span class="status-badge match">完全對應</span></td><td>兩者皆是</td></tr>
+                        <tr class="match-row"><td><strong>Q23</strong> 選項5</td><td>周邊動脈疾病或頸動脈狹窄</td><td>3-8</td><td>周邊動脈疾病</td><td><span class="status-badge match">完全對應</span></td><td>3-8=是</td></tr>
+
+                        <tr class="match-row"><td><strong>Q24</strong> 選項1</td><td>冠狀動脈疾病</td><td>3-1</td><td>是否有冠心症</td><td><span class="status-badge match">完全對應</span></td><td>3-1=是</td></tr>
+                        <tr class="discuss"><td><strong>Q24</strong> 選項2</td><td>頸動脈狹窄</td><td>3-8</td><td>暫對應周邊動脈</td><td><span class="status-badge discuss">待討論</span></td><td>文字需調整</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- eGFR Section -->
+        <div class="egfr-section" id="egfr-section">
+            <h2>eGFR 計算說明（Q19）</h2>
+            <p style="margin-bottom: 15px; color: #666;">當 AIDR 有填寫 CRE、出生年月日、性別時，自動計算 eGFR 帶入高血脂 Q19</p>
+            <div class="formula-box">
+                eGFR = 142 × min(SCr/κ, 1)<sup>α</sup> × max(SCr/κ, 1)<sup>-1.200</sup> × 0.9938<sup>Age</sup> × SexCoef
+            </div>
+            <h3 style="font-size: 15px; margin-bottom: 10px;">參數表</h3>
+            <table class="params-table">
+                <tr><th>性別</th><th>κ (kappa)</th><th>α (alpha)</th><th>SexCoef</th></tr>
+                <tr><td>男性</td><td>0.9</td><td>-0.302</td><td>1.000</td></tr>
+                <tr><td>女性</td><td>0.7</td><td>-0.241</td><td>1.012</td></tr>
+            </table>
+            <h3 style="font-size: 15px; margin: 20px 0 10px;">資料來源</h3>
+            <table class="params-table">
+                <tr><th>AIDR 題號</th><th>題目</th><th>用途</th></tr>
+                <tr><td>5-6</td><td>CRE (肌酐酸)</td><td>SCr 值 (mg/dL)</td></tr>
+                <tr><td>1-2</td><td>出生年月日</td><td>計算年齡 (Age)</td></tr>
+                <tr><td>1-3</td><td>性別</td><td>判斷係數 (男/女)</td></tr>
+            </table>
+        </div>
+
+        <!-- Discussion Section -->
+        <div class="discussion-section" id="discussion-section">
+            <h2>⚠️ 待與教授討論事項（3 項）</h2>
+
+            <div class="discussion-item">
+                <h3>1. CKD 診斷對應問題（高血脂 Q18）</h3>
+                <div class="compare">
+                    <div><strong>高血脂 Q18</strong><br>是否曾被醫師診斷為慢性腎臟病 (CKD)？<br>選項：是 / 否 / 不知道</div>
+                    <div><strong>AIDR 3-19</strong><br>是否正在接受血液透析或腹膜透析<br>選項：是 / 否</div>
+                </div>
+                <div class="options">
+                    <strong>問題：</strong>CKD 是診斷（分 1-5 期），透析是治療方式（通常末期才需要）<br><br>
+                    <strong>待確認選項：</strong>
+                    <ol>
+                        <li>選項 A：在 AIDR 3-19 當作默認 CKD 題目，並新增「不知道」選項</li>
+                        <li>選項 B：AIDR 新增一題「是否曾被診斷有慢性腎臟病」</li>
+                        <li>選項 C：維持現況，透析=是 才對應 Q18=是，否則不帶入</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="discussion-item">
+                <h3>2. 頸動脈超音波（高血脂 Q22 選項3）</h3>
+                <div class="compare">
+                    <div><strong>高血脂 Q22 選項3</strong><br>頸動脈或周邊動脈血管超音波</div>
+                    <div><strong>AIDR</strong><br>目前無對應題目</div>
+                </div>
+                <div class="options">
+                    <strong>待確認：</strong>
+                    <ul style="margin-left: 20px;">
+                        <li>是否需要在 AIDR 新增此題目？</li>
+                        <li>如果新增，應該放在哪一題下方？</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="discussion-item">
+                <h3>3. 頸動脈狹窄（高血脂 Q24 選項2）</h3>
+                <div class="compare">
+                    <div><strong>高血脂 Q24 選項2</strong><br>頸動脈狹窄</div>
+                    <div><strong>AIDR 3-8</strong><br>周邊動脈疾病（暫對應）</div>
+                </div>
+                <div class="options">
+                    <strong>待確認：</strong>
+                    <ul style="margin-left: 20px;">
+                        <li>3-8 題目文字是否需要調整以包含「頸動脈狹窄」？</li>
+                        <li>例如：「是否曾被診斷有周邊動脈疾病或頸動脈狹窄」</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer style="text-align: center; padding: 20px; color: #999; font-size: 13px;">
+            文件建立日期：2026-02-04
+        </footer>
+    </div>
+
+    <script>
+        // Toggle Section
+        function toggleSection(header) {
+            header.classList.toggle('expanded');
+            const content = header.nextElementSibling;
+            content.classList.toggle('expanded');
+        }
+
+        // Toggle Detail Panel
+        function toggleDetail(detailId, row) {
+            const detail = document.getElementById(detailId);
+            detail.classList.toggle('visible');
+            row.classList.toggle('expanded');
+        }
+
+        // Filter Tabs
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const filter = tab.getAttribute('data-filter');
+
+                // Handle special sections
+                const egfrSection = document.getElementById('egfr-section');
+                const discussSection = document.getElementById('discussion-section');
+
+                if (filter === 'all') {
+                    egfrSection.style.display = 'block';
+                    discussSection.style.display = 'block';
+                } else if (filter === 'adjusted') {
+                    egfrSection.style.display = 'none';
+                    discussSection.style.display = 'none';
+                } else if (filter === 'discuss') {
+                    egfrSection.style.display = 'none';
+                    discussSection.style.display = 'block';
+                }
+
+                // Filter table rows
+                document.querySelectorAll('.section').forEach(section => {
+                    const table = section.querySelector('.mapping-table');
+                    if (!table) return;
+
+                    let hasVisibleRows = false;
+
+                    table.querySelectorAll('tbody tr').forEach(row => {
+                        // Skip detail panels
+                        if (row.classList.contains('detail-panel')) {
+                            if (filter === 'all') {
+                                row.classList.add('visible');
+                            } else if (filter === 'adjusted') {
+                                // Show only if parent is adjusted
+                                const detailId = row.id;
+                                const parentRow = document.querySelector(`[data-detail="${detailId}"]`);
+                                if (parentRow && parentRow.classList.contains('adjusted')) {
+                                    row.classList.add('visible');
+                                } else {
+                                    row.classList.remove('visible');
+                                }
+                            } else {
+                                row.classList.remove('visible');
+                            }
+                            return;
+                        }
+
+                        if (filter === 'all') {
+                            row.classList.remove('hidden');
+                            hasVisibleRows = true;
+                        } else if (filter === 'adjusted') {
+                            if (row.classList.contains('adjusted')) {
+                                row.classList.remove('hidden');
+                                hasVisibleRows = true;
+                            } else {
+                                row.classList.add('hidden');
+                            }
+                        } else if (filter === 'discuss') {
+                            if (row.classList.contains('discuss')) {
+                                row.classList.remove('hidden');
+                                hasVisibleRows = true;
+                            } else {
+                                row.classList.add('hidden');
+                            }
+                        }
+                    });
+
+                    // Hide/show section
+                    section.style.display = (filter === 'all' || hasVisibleRows) ? 'block' : 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
