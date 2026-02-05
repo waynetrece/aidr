@@ -409,7 +409,7 @@
             <div class="summary-grid">
                 <div class="summary-card total">
                     <h4>總調整題數</h4>
-                    <div class="number">6</div>
+                    <div class="number">8</div>
                 </div>
                 <div class="summary-card">
                     <h4>結構調整</h4>
@@ -421,7 +421,7 @@
                 </div>
                 <div class="summary-card">
                     <h4>待討論</h4>
-                    <div class="number">3</div>
+                    <div class="number">1</div>
                 </div>
             </div>
         </div>
@@ -450,7 +450,8 @@
             <button class="nav-tab" data-target="q3-2">3-2 急性冠心症</button>
             <button class="nav-tab" data-target="q3-7">3-7 缺血性中風</button>
             <button class="nav-tab" data-target="q3-8">3-8 周邊動脈疾病</button>
-            <button class="nav-tab" data-target="discussion">⚠️ 待討論</button>
+            <button class="nav-tab" data-target="q3-9">3-9 超音波檢查</button>
+            <button class="nav-tab" data-target="discussion">⚠️ 待討論 (1)</button>
         </div>
 
         <!-- 2-1 抽菸 -->
@@ -1075,7 +1076,7 @@
                         <td>Q23 選項3 勾選</td>
                     </tr>
                     <tr>
-                        <td>3-2 = 是 且 3-10 = 是</td>
+                        <td>3-2 = 是 且 3-11 = 是</td>
                         <td class="arrow">→</td>
                         <td>Q23 選項4 勾選（急性冠心症合併糖尿病）</td>
                     </tr>
@@ -1179,8 +1180,9 @@
         <div class="comparison-section" id="q3-8">
             <div class="section-header">
                 <h2>3-8. 周邊動脈疾病題目</h2>
-                <span class="change-tag modify">題目名稱調整</span>
-                <p style="margin-top: 10px; color: #7f8c8d;">對應高血脂 Q21 選項4、Q23 選項5</p>
+                <span class="change-tag modify">結構調整</span>
+                <span class="change-tag add">新增子題</span>
+                <p style="margin-top: 10px; color: #7f8c8d;">對應高血脂 Q21 選項4、Q23 選項5、Q24 選項2</p>
             </div>
 
             <div class="comparison-grid">
@@ -1213,12 +1215,34 @@
                             <div class="question-subtitle" style="color: #27ae60;">（曾接受血管再通術、有間歇性跛行相關症狀或截肢）← 新增說明</div>
                             <div class="option-group">
                                 <div class="option">
-                                    <input type="radio" name="after-3-8" id="after-3-8-1">
+                                    <input type="radio" name="after-3-8" id="after-3-8-1" onchange="toggleSubQuestion('after-3-8-sub', true)">
                                     <label for="after-3-8-1">是</label>
                                 </div>
                                 <div class="option">
-                                    <input type="radio" name="after-3-8" id="after-3-8-2">
+                                    <input type="radio" name="after-3-8" id="after-3-8-2" onchange="toggleSubQuestion('after-3-8-sub', false)">
                                     <label for="after-3-8-2">否</label>
+                                </div>
+                            </div>
+
+                            <div class="sub-questions visible" id="after-3-8-sub">
+                                <div class="sub-question-title">新增子題（可複選）</div>
+                                <div class="option-group">
+                                    <div class="option new-option">
+                                        <input type="checkbox" id="after-3-8-a">
+                                        <label for="after-3-8-a">3-8-a. 顱內或頸動脈狹窄（Yes / No）</label>
+                                    </div>
+                                    <div class="option new-option">
+                                        <input type="checkbox" id="after-3-8-b">
+                                        <label for="after-3-8-b">3-8-b. 肢動脈狹窄（Yes / No）</label>
+                                    </div>
+                                    <div class="option new-option">
+                                        <input type="checkbox" id="after-3-8-c">
+                                        <label for="after-3-8-c">3-8-c. 主動脈瘤（Yes / No）</label>
+                                    </div>
+                                    <div class="option new-option">
+                                        <input type="checkbox" id="after-3-8-d">
+                                        <label for="after-3-8-d">3-8-d. 動脈剝離（Yes / No）</label>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1240,6 +1264,11 @@
                         <td>Q21 選項4 勾選、Q23 選項5 勾選</td>
                     </tr>
                     <tr>
+                        <td>3-8 = 是 且 3-8-a = Yes</td>
+                        <td class="arrow">→</td>
+                        <td>Q24 選項2 勾選（頸動脈狹窄）</td>
+                    </tr>
+                    <tr>
                         <td>3-8 = 否</td>
                         <td class="arrow">→</td>
                         <td>不勾選</td>
@@ -1248,10 +1277,80 @@
             </div>
         </div>
 
+        <!-- 3-9 超音波檢查（新增） -->
+        <div class="comparison-section" id="q3-9">
+            <div class="section-header">
+                <h2>3-9. 頸動脈或周邊動脈超音波檢查（新增）</h2>
+                <span class="change-tag add">新增題目</span>
+                <p style="margin-top: 10px; color: #7f8c8d;">對應高血脂 Q22 選項3（2026-02-05 新增）</p>
+            </div>
+
+            <div class="comparison-grid">
+                <!-- Before -->
+                <div class="comparison-card before">
+                    <div class="card-header">調整前</div>
+                    <div class="card-body">
+                        <div class="question-block">
+                            <div class="question-title" style="color: #999;">（無此題目）</div>
+                            <p style="color: #999; font-size: 14px;">AIDR 原本沒有對應高血脂 Q22 選項3（頸動脈或周邊動脈血管超音波）的題目</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- After -->
+                <div class="comparison-card after">
+                    <div class="card-header">調整後 ✓</div>
+                    <div class="card-body">
+                        <div class="question-block">
+                            <div class="question-title">3-9. 是否曾接受頸動脈或周邊動脈超音波檢查</div>
+                            <div class="question-subtitle" style="color: #27ae60;">← 新增題目（插入於 3-8 之後）</div>
+                            <div class="option-group">
+                                <div class="option new-option">
+                                    <input type="radio" name="after-3-9" id="after-3-9-1">
+                                    <label for="after-3-9-1">是</label>
+                                </div>
+                                <div class="option new-option">
+                                    <input type="radio" name="after-3-9" id="after-3-9-2">
+                                    <label for="after-3-9-2">否</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mapping-info">
+                <h3>對應邏輯</h3>
+                <table class="mapping-table">
+                    <tr>
+                        <th>AIDR 答案</th>
+                        <th></th>
+                        <th>高血脂 Q22 選項3</th>
+                    </tr>
+                    <tr>
+                        <td>3-9 = 是</td>
+                        <td class="arrow">→</td>
+                        <td>勾選「頸動脈或周邊動脈血管超音波」</td>
+                    </tr>
+                    <tr>
+                        <td>3-9 = 否</td>
+                        <td class="arrow">→</td>
+                        <td>不勾選</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 20px;">題號重編影響</h3>
+                <p style="font-size: 14px; color: #666; margin-top: 8px;">
+                    插入 3-9 後，原 3-9～3-27 全部往後移一號，變成 3-10～3-28。<br>
+                    例如：原 3-10（糖尿病）→ 新 3-11、原 3-19（透析）→ 新 3-20
+                </p>
+            </div>
+        </div>
+
         <!-- 待討論 -->
         <div class="comparison-section" id="discussion">
             <div class="section-header">
-                <h2>⚠️ 待與教授討論事項</h2>
+                <h2>⚠️ 待與教授討論事項（1 項）</h2>
             </div>
 
             <!-- 議題 1 -->
@@ -1264,67 +1363,46 @@
                         <p>選項：是 / 否 / 不知道</p>
                     </div>
                     <div>
-                        <strong>AIDR 3-19：</strong>
+                        <strong>AIDR 3-20（原 3-19）：</strong>
                         <p>是否正在接受血液透析或腹膜透析</p>
                         <p>選項：是 / 否</p>
                     </div>
                 </div>
                 <div style="margin-top: 15px; padding: 10px; background: white; border-radius: 6px;">
-                    <strong>問題說明：</strong>
+                    <strong>問題說明：兩題的意義不同</strong>
                     <ul style="margin-top: 8px; margin-left: 20px;">
-                        <li>CKD（慢性腎臟病）是診斷，分 1-5 期</li>
-                        <li>透析是治療方式，通常 CKD 末期（第5期）才需要</li>
-                        <li>正在透析 → 一定有 CKD</li>
-                        <li>有 CKD → 不一定需要透析（可能是早期）</li>
+                        <li>高血脂 Q18 問的是「CKD 診斷」— 慢性腎臟病分 1-5 期，早期即可診斷</li>
+                        <li>AIDR 3-20 問的是「透析治療」— 通常 CKD 末期（第5期）才需要透析</li>
+                        <li>正在透析 → 一定有 CKD（可直接對應 Q18=是）</li>
+                        <li>有 CKD → 不一定需要透析（可能是早期，AIDR 3-20 會回答「否」）</li>
+                        <li><strong>因此 AIDR 3-20=否 不代表沒有 CKD，只是沒有在透析</strong></li>
                     </ul>
                 </div>
                 <div style="margin-top: 15px;">
                     <strong>待確認選項：</strong>
                     <ol style="margin-top: 8px; margin-left: 20px;">
-                        <li>選項 A：在 AIDR 3-19 當作默認 CKD 題目，並新增「不知道」選項</li>
+                        <li>選項 A：在 AIDR 3-20 當作默認 CKD 題目，並新增「不知道」選項</li>
                         <li>選項 B：AIDR 新增一題「是否曾被診斷有慢性腎臟病」</li>
                         <li>選項 C：維持現況，透析=是 才對應 Q18=是，否則不帶入</li>
                     </ol>
                 </div>
             </div>
 
-            <!-- 議題 2 -->
-            <div class="discussion-note" style="margin-bottom: 20px;">
-                <h4>2. 頸動脈超音波（高血脂 Q22 選項3）</h4>
+            <!-- 議題 2 - 已解決 -->
+            <div class="discussion-note" style="margin-bottom: 20px; background: #e8f8f0; border-color: #27ae60;">
+                <h4 style="color: #1e8449;">✅ 2. 頸動脈超音波（高血脂 Q22 選項3）— 已解決</h4>
                 <div style="margin-top: 15px;">
-                    <strong>高血脂 Q22 選項3：</strong>
-                    <p>頸動脈或周邊動脈血管超音波</p>
-                </div>
-                <div style="margin-top: 15px; padding: 10px; background: white; border-radius: 6px;">
-                    <strong>問題說明：</strong>
-                    <p>AIDR 目前沒有對應的題目可以對應此選項</p>
-                </div>
-                <div style="margin-top: 15px;">
-                    <strong>待確認：</strong>
-                    <ul style="margin-top: 8px; margin-left: 20px;">
-                        <li>是否需要在 AIDR 新增此題目？</li>
-                        <li>如果新增，應該放在哪一題下方？（例如 3-1-5？）</li>
-                    </ul>
+                    <strong>解決方案（2026-02-05）：</strong>
+                    <p>Dr. Wu 決定在 3-8 後插入新題目 3-9「是否曾接受頸動脈或周邊動脈超音波檢查」（是/否），直接對應 Q22 選項3。</p>
                 </div>
             </div>
 
-            <!-- 議題 3 -->
-            <div class="discussion-note">
-                <h4>3. 頸動脈狹窄（高血脂 Q24 選項2）</h4>
+            <!-- 議題 3 - 已解決 -->
+            <div class="discussion-note" style="background: #e8f8f0; border-color: #27ae60;">
+                <h4 style="color: #1e8449;">✅ 3. 頸動脈狹窄（高血脂 Q24 選項2）— 已解決</h4>
                 <div style="margin-top: 15px;">
-                    <strong>高血脂 Q24 選項2：</strong>
-                    <p>頸動脈狹窄</p>
-                </div>
-                <div style="margin-top: 15px; padding: 10px; background: white; border-radius: 6px;">
-                    <strong>目前做法：</strong>
-                    <p>暫時對應到 AIDR 3-8（周邊動脈疾病）</p>
-                </div>
-                <div style="margin-top: 15px;">
-                    <strong>待確認：</strong>
-                    <ul style="margin-top: 8px; margin-left: 20px;">
-                        <li>3-8 題目文字是否需要調整以包含「頸動脈狹窄」？</li>
-                        <li>例如：「是否曾被診斷有周邊動脈疾病或頸動脈狹窄」</li>
-                    </ul>
+                    <strong>解決方案（2026-02-05）：</strong>
+                    <p>Dr. Wu 在 3-8 下新增子題 3-8-a「顱內或頸動脈狹窄」（Yes/No），當 3-8=是 且 3-8-a=Yes 時，對應 Q24 選項2。</p>
                 </div>
             </div>
         </div>
